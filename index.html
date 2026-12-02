@@ -31,14 +31,15 @@
           <h1 class="font-semibold text-sm sm:text-base truncate">VeriCiencia Studio</h1>
           <span id="versionBadge" class="text-[11px] bg-slate-800 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full whitespace-nowrap">v2026.12.01</span>
           <span id="connStatusBadge" class="text-[11px] bg-emerald-900/80 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded-full whitespace-nowrap">● En línea</span>
+          <button id="btnToggleConfidential" type="button" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600 px-2 py-0.5 rounded-full whitespace-nowrap transition" title="Bloquear toda salida a internet para tesis confidenciales o patentes">🔓 Red abierta</button>
         </div>
-        <p class="text-[11px] text-slate-400 truncate">Plantilla Oficial de Residencia · APA 7 · Antiplagio &amp; Autenticidad</p>
+        <p class="text-[11px] text-slate-400 truncate">Plataforma Científica · Normas · APA 7 / IEEE · Antiplagio Calibrado</p>
       </div>
     </div>
 
     <div class="flex items-center gap-2 flex-wrap">
       <select id="levelSelect" aria-label="Nivel académico" class="bg-slate-800 text-emerald-300 text-xs border border-slate-600 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-emerald-400">
-        <option value="residencia">Residencia ITSLV</option>
+        <option value="residencia">Residencia / Licenciatura</option>
         <option value="posgrado">Maestría / Doctorado</option>
         <option value="imryd">Artículo IMRyD</option>
       </select>
@@ -51,6 +52,10 @@
       </select>
       <button id="btnSyncModal" type="button" class="text-xs bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 px-2.5 py-1.5 rounded-lg transition flex items-center gap-1.5">
         <span>↻</span><span class="hidden sm:inline">Normas en línea</span>
+      </button>
+      <button id="btnOpenProjects" type="button" class="text-xs bg-teal-600 hover:bg-teal-500 text-white font-medium px-2.5 py-1.5 rounded-lg transition flex items-center gap-1" title="Historial y gestor de proyectos guardados">
+        <span>📁 Mis Proyectos</span>
+        <span id="projectsCountBadge" class="bg-teal-800 text-teal-100 text-[10px] px-1.5 rounded-full">1</span>
       </button>
       <button id="btnOpenWizard" type="button" class="text-xs bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold px-2.5 py-1.5 rounded-lg transition">
         + Nuevo Proyecto
@@ -65,8 +70,14 @@
       <button id="btnExportCertificate" type="button" class="text-xs bg-slate-700 hover:bg-slate-600 text-white px-2.5 py-1.5 rounded-lg transition" title="Descargar Certificado de Originalidad">
         Certificado
       </button>
+      <button id="btnOpenMatrixDefense" type="button" class="text-xs bg-fuchsia-700 hover:bg-fuchsia-600 text-white font-medium px-2.5 py-1.5 rounded-lg transition" title="Matriz de Consistencia Metodológica y Simulador de Defensa (Sinodal / Revisor #2)">
+        Matriz / Defensa
+      </button>
       <button id="btnExportLatex" type="button" class="text-xs bg-violet-600 hover:bg-violet-500 text-white font-medium px-2.5 py-1.5 rounded-lg transition" title="Exportar manuscrito LaTeX (.tex) y BibTeX (.bib)">
         LaTeX / .bib
+      </button>
+      <button id="btnExportPDF" type="button" class="text-xs bg-rose-700 hover:bg-rose-600 text-white font-medium px-2.5 py-1.5 rounded-lg transition" title="Generar vista lista para Imprimir / Guardar PDF">
+        PDF
       </button>
       <button id="btnExportWord" type="button" class="text-xs bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-3 py-1.5 rounded-lg transition">
         Exportar Word
@@ -91,7 +102,7 @@
         </div>
         <div class="flex items-center gap-1.5">
           <button id="btnInsertTable" type="button" class="text-xs px-2 py-1 rounded border border-slate-300 hover:bg-slate-100 text-slate-700" title="Insertar rótulo oficial de tabla">
-            + Tabla ITSLV
+            + Tabla
           </button>
           <button id="btnInsertFigure" type="button" class="text-xs px-2 py-1 rounded border border-slate-300 hover:bg-slate-100 text-slate-700" title="Insertar rótulo oficial de ilustración">
             + Ilustración
@@ -148,7 +159,7 @@
               <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold text-lg shrink-0">📄</div>
               <div class="min-w-0">
                 <h3 class="text-xs sm:text-sm font-bold text-slate-900">Arrastra aquí tu documento Word (.docx) para analizarlo al instante</h3>
-                <p id="manuscriptDropSubtitle" class="text-[11px] text-slate-500">Se separa automáticamente por capítulos ITSLV y calcula % IA, plagio, punto y coma y faltantes.</p>
+                <p id="manuscriptDropSubtitle" class="text-[11px] text-slate-500">Se separa automáticamente por capítulos académicos y calcula % IA, plagio, punto y coma y faltantes.</p>
               </div>
             </div>
             <div class="flex items-center gap-2">
@@ -189,7 +200,7 @@
           <div id="coverFormContainer" class="space-y-4 hidden">
             <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
               <div>
-                <p class="text-xs uppercase tracking-wider text-emerald-700 font-semibold">Instituto Tecnológico Superior de Villa La Venta</p>
+                <p class="text-xs uppercase tracking-wider text-emerald-700 font-semibold">Institución Académica / Universidad</p>
                 <p id="coverDivisionLabel" class="text-sm font-bold text-slate-800"></p>
               </div>
               <span class="text-xs bg-slate-100 text-slate-600 px-2.5 py-1 rounded-md">Márgenes: 1.5 cm</span>
@@ -199,13 +210,17 @@
                 <label class="block text-xs font-medium text-slate-600 mb-1">Título del Informe de Residencia</label>
                 <input id="metaTitle" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" placeholder="Ej. Diagnóstico y optimización del sistema de..." />
               </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-medium text-slate-600 mb-1">Institución / Universidad (personalizable)</label>
+                <input id="metaInstitution" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" placeholder="Nombre de tu universidad, centro de investigación o tecnológico" />
+              </div>
               <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1">Nombre completo del alumno(a)</label>
+                <label class="block text-xs font-medium text-slate-600 mb-1">Nombre completo del autor(a)</label>
                 <input id="metaStudent" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" placeholder="Nombre completo" />
               </div>
               <div>
                 <label class="block text-xs font-medium text-slate-600 mb-1">Empresa receptora</label>
-                <input id="metaCompany" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" placeholder="Ej. PEMEX / Planta / Empresa" />
+                <input id="metaCompany" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" placeholder="Ej. Sector Energético / Planta / Empresa" />
               </div>
               <div>
                 <label class="block text-xs font-medium text-slate-600 mb-1">Asesor Interno (Título y nombre)</label>
@@ -247,6 +262,17 @@
               <button id="btnClearRefs" type="button" class="text-xs text-rose-600 hover:underline">Limpiar lista</button>
             </div>
             <div id="bibList" class="space-y-2.5 text-sm text-slate-800"></div>
+            <!-- Auditor de Bibliografía Pegada (Detector de DOIs reales/inventados) -->
+            <div class="mt-4 pt-3 border-t border-slate-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs font-bold text-slate-800">Auditor de Bibliografía Pegada (Verificador de DOIs en Crossref)</h4>
+                <button id="btnVerifyPastedBib" type="button" class="text-xs bg-slate-900 hover:bg-slate-800 text-white px-3 py-1 rounded-lg font-medium">
+                  Verificar DOIs
+                </button>
+              </div>
+              <textarea id="pastedBibInput" rows="3" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none" placeholder="Pega aquí referencias o DOIs de un borrador externo (ej. 10.1016/j.petrol.2022.110123) para comprobar si existen realmente..."></textarea>
+              <div id="pastedBibResults" class="space-y-1.5 text-xs"></div>
+            </div>
           </div>
 
           <!-- Standard Textarea Editor -->
@@ -276,18 +302,22 @@
           <span id="pageEstLabel">~0.0 cuartillas</span>
           <span id="citationsCountLabel">0 citas APA 7</span>
         </div>
-        <span id="saveStatusLabel" class="text-emerald-600 font-medium">Guardado local activo</span>
+        <div class="flex items-center gap-3">
+          <button id="btnOpenLegal" type="button" class="text-slate-500 hover:text-slate-800 underline">Aviso de uso y derechos</button>
+          <span id="saveStatusLabel" class="text-emerald-600 font-medium">Guardado local activo</span>
+        </div>
       </footer>
     </section>
 
     <!-- RIGHT PANEL: Scientific Copilot -->
     <aside class="lg:col-span-5 flex flex-col bg-slate-50 min-h-0">
       <!-- Copilot Tabs -->
-      <div class="grid grid-cols-4 bg-white border-b border-slate-200 shrink-0 text-xs font-medium">
+      <div class="grid grid-cols-5 bg-white border-b border-slate-200 shrink-0 text-[11px] font-medium">
         <button data-tab="delimitador" class="copilot-tab py-2.5 px-1 border-b-2 border-emerald-600 text-emerald-700 bg-emerald-50/50">1. Delimitador</button>
         <button data-tab="buscador" class="copilot-tab py-2.5 px-1 border-b-2 border-transparent text-slate-600 hover:text-slate-900">2. APA 7 Web</button>
         <button data-tab="antiplagio" class="copilot-tab py-2.5 px-1 border-b-2 border-transparent text-slate-600 hover:text-slate-900">3. Antiplagio</button>
         <button data-tab="humanizador" class="copilot-tab py-2.5 px-1 border-b-2 border-transparent text-slate-600 hover:text-slate-900">4. Anti-IA</button>
+        <button data-tab="revistas" class="copilot-tab py-2.5 px-1 border-b-2 border-transparent text-slate-600 hover:text-slate-900">5. Revistas</button>
       </div>
 
       <!-- Copilot Content Area -->
@@ -298,7 +328,7 @@
           <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">Asistente de Carrera ITSLV</span>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">Asistente de Disciplina</span>
                 <h3 id="copilotCareerName" class="text-sm font-bold text-slate-900 mt-0.5"></h3>
               </div>
               <span class="text-[11px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-medium">Activo</span>
@@ -409,11 +439,19 @@
                 Buscar
               </button>
             </div>
-            <div class="flex items-center justify-between text-[11px] text-slate-500">
+            <div class="space-y-1 text-[11px] text-slate-600">
               <label class="flex items-center gap-1.5 cursor-pointer">
                 <input id="chkSpanishOnly" type="checkbox" class="rounded text-emerald-600" />
                 <span>Priorizar publicaciones en español (SciELO/Redalyc/OpenAlex ES)</span>
               </label>
+              <label class="flex items-center gap-1.5 cursor-pointer">
+                <input id="chkMexicoCinvestav" type="checkbox" class="rounded text-emerald-600" />
+                <span>Priorizar centros de México / Cinvestav (OpenAlex MX)</span>
+              </label>
+              <div class="pt-1 flex flex-wrap gap-2 text-[10px] text-blue-700">
+                <a href="https://www.cinvestav.mx/investigacion/publicaciones" target="_blank" rel="noopener noreferrer" class="hover:underline">Portal Cinvestav ↗</a>
+                <a href="https://www.cinvestav.mx/biblioteca/recursos/repositorio" target="_blank" rel="noopener noreferrer" class="hover:underline">Repositorio Cinvestav ↗</a>
+              </div>
             </div>
           </div>
           <div id="searchStatus" class="text-xs text-slate-500 px-1"></div>
@@ -432,7 +470,7 @@
             <p class="text-xs text-slate-600">Cruza fragmentos de tu texto contra resúmenes científicos en línea (OpenAlex/Crossref) y contra tu repositorio local de referencia.</p>
 
             <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 space-y-1.5 text-[11px] text-slate-700">
-              <p class="font-semibold text-slate-800">Filtros de exclusión (estilo Turnitin):</p>
+              <p class="font-semibold text-slate-800">Filtros de exclusión académica:</p>
               <label class="flex items-center gap-1.5 cursor-pointer">
                 <input id="chkExclQuotes" type="checkbox" checked class="rounded text-rose-600" />
                 <span>Excluir citas entrecomilladas y referencias (Autor, Año)</span>
@@ -484,7 +522,7 @@
           <div id="plagiarismFindings" class="space-y-2"></div>
         </div>
 
-        <!-- TAB 4: HUMANIZADOR Y AUDITORIA ITSLV -->
+        <!-- TAB 4: HUMANIZADOR Y AUDITORIA VeriCiencia -->
         <div id="tab-humanizador" class="copilot-pane hidden space-y-3">
           <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
             <div class="flex items-center justify-between">
@@ -544,8 +582,66 @@
           </div>
 
           <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-2">
-            <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-700">Auditoría Plantilla ITSLV</h4>
-            <div id="itslvChecklist" class="space-y-1.5 text-xs"></div>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-700">Auditoría de Estructura Académica</h4>
+            <div id="academicChecklist" class="space-y-1.5 text-xs"></div>
+          </div>
+        </div>
+
+        <!-- TAB 5: BUSCADOR DE REVISTAS CIENTIFICAS (Q1-Q4 / JCR / OPEN ACCESS) -->
+        <div id="tab-revistas" class="copilot-pane hidden space-y-3">
+          <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-700">Buscador de Revistas (Q1–Q4 / JCR)</h3>
+              <button id="btnUseProjectForJournal" type="button" class="text-[10px] text-indigo-700 font-medium hover:underline">Usar mi título</button>
+            </div>
+            <div class="flex gap-2">
+              <input id="journalTopicInput" type="text" class="flex-1 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none" placeholder="Tema o disciplina (ej. biología, petroleum, agua)..." />
+              <button id="btnSearchJournals" type="button" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium px-3 py-1.5 rounded-lg shrink-0">
+                Buscar
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-2.5 text-[11px] text-slate-600">
+              <label class="flex items-center gap-1 cursor-pointer">
+                <input id="chkJournalFreeOnly" type="checkbox" class="rounded text-emerald-600" />
+                <span>💎 Sin costo (APC $0 / Diamante)</span>
+              </label>
+              <label class="flex items-center gap-1 cursor-pointer font-medium text-indigo-800">
+                <input id="chkJournalHighImpact" type="checkbox" class="rounded text-indigo-600" />
+                <span>🚀 Alto alcance Q1–Q2 / JCR (con APC o Híbrida)</span>
+              </label>
+              <label class="flex items-center gap-1 cursor-pointer">
+                <input id="chkJournalMxLatam" type="checkbox" class="rounded text-emerald-600" />
+                <span>Priorizar México / Latam</span>
+              </label>
+            </div>
+            <p class="text-[10px] text-slate-400">Tip: busca en inglés (ej. <em>enhanced oil recovery</em>) para revistas Q1–Q2 internacionales; usa <strong>MIAR ↗</strong> para ver todos los índices (Scopus, JCR, SciELO, Latindex).</p>
+          </div>
+
+          <div id="journalSearchStatus" class="text-xs text-slate-500 px-1"></div>
+          <div id="journalResultsList" class="space-y-2.5"></div>
+
+          <!-- Target Journal Format, Real Published Examples & Cover Letter Panel -->
+          <div id="selectedJournalPanel" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 space-y-2.5 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-emerald-900">Revista objetivo: <span id="targetJournalName"></span></span>
+              <span id="targetJournalQ" class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-700 text-white shrink-0"></span>
+            </div>
+            <p id="targetJournalReqs" class="text-[11px] text-emerald-900"></p>
+            <div class="flex flex-wrap gap-2 pt-0.5">
+              <button id="btnAdaptToJournal" type="button" class="bg-slate-900 hover:bg-slate-800 text-white text-[11px] px-2.5 py-1 rounded-md font-medium">
+                Adaptar editor a IMRyD
+              </button>
+              <button id="btnLoadJournalBlueprint" type="button" class="bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] px-2.5 py-1 rounded-md font-medium">
+                Cargar estructura modelo
+              </button>
+              <button id="btnDownloadCoverLetter" type="button" class="bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] px-2.5 py-1 rounded-md font-medium">
+                Descargar Cover Letter
+              </button>
+            </div>
+            <div class="border-t border-emerald-200 pt-2 space-y-1.5">
+              <p class="text-[11px] font-semibold text-emerald-900">Artículos ejemplo publicados en esta revista (estructura de referencia):</p>
+              <div id="journalExampleArticles" class="space-y-1.5 text-[11px]"></div>
+            </div>
           </div>
         </div>
 
@@ -564,7 +660,7 @@
         <div>
           <label class="block font-medium text-slate-700 mb-1">URL de archivo maestro JSON remoto (GitHub Raw / Nube)</label>
           <div class="flex gap-2">
-            <input id="remoteJsonUrl" type="url" class="flex-1 border border-slate-300 rounded-lg px-3 py-1.5" placeholder="https://raw.githubusercontent.com/.../itslv_master_rules.json" />
+            <input id="remoteJsonUrl" type="url" class="flex-1 border border-slate-300 rounded-lg px-3 py-1.5" value="https://raw.githubusercontent.com/victorhugohdez/VeriCiencia_Studio_PWA/main/vericiencia_master_rules.json" placeholder="https://raw.githubusercontent.com/victorhugohdez/VeriCiencia_Studio_PWA/main/vericiencia_master_rules.json" />
             <button id="btnFetchRemoteRules" type="button" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg font-medium">Sincronizar</button>
           </div>
         </div>
@@ -587,7 +683,7 @@
   <div id="imgModal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-3">
       <div class="flex items-center justify-between border-b border-slate-200 pb-2">
-        <h3 class="font-bold text-slate-900 text-sm">Agregar Ilustración (Formato ITSLV)</h3>
+        <h3 class="font-bold text-slate-900 text-sm">Agregar Ilustración (Formato Académico)</h3>
         <button id="btnCloseImgModal" type="button" class="text-slate-400 hover:text-slate-700 text-lg leading-none">&times;</button>
       </div>
       <div class="space-y-2.5 text-xs">
@@ -622,7 +718,7 @@
       </div>
       <div class="space-y-3 text-xs">
         <div>
-          <label class="block font-semibold text-slate-700 mb-1">1. ¿De qué carrera eres? (ITSLV)</label>
+          <label class="block font-semibold text-slate-700 mb-1">1. ¿Cuál es tu carrera o disciplina?</label>
           <select id="wizCareer" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs"></select>
         </div>
         <div>
@@ -636,7 +732,7 @@
           </div>
           <div>
             <label class="block font-semibold text-slate-700 mb-1">4. ¿Empresa o laboratorio?</label>
-            <input id="wizCompany" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs" placeholder="Ej. Batería Rodador, PEMEX" />
+            <input id="wizCompany" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs" placeholder="Ej. la planta de separación, Sector Energético" />
           </div>
         </div>
         <div>
@@ -650,14 +746,178 @@
     </div>
   </div>
 
+  <!-- Multi-Project History Manager Modal (Guardar como / Abrir / Cambiar tesis) -->
+  <div id="projectsModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-5 shadow-xl space-y-4 max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-2.5 shrink-0">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-teal-700">Historial y Espacio Multi-Tesis</span>
+          <h3 class="font-bold text-slate-900 text-base">Mis Proyectos Guardados</h3>
+        </div>
+        <button id="btnCloseProjects" type="button" class="text-slate-400 hover:text-slate-700 text-lg leading-none">&times;</button>
+      </div>
+
+      <!-- Save As / Export / Open file bar -->
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2 shrink-0">
+        <div class="flex flex-wrap gap-2 items-center">
+          <input id="saveAsNameInput" type="text" class="flex-1 min-w-[180px] border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-teal-500 focus:outline-none" placeholder="Nombre para 'Guardar como' (ej. Tesis Batería v2)..." />
+          <button id="btnSaveAsProject" type="button" class="text-xs bg-teal-600 hover:bg-teal-700 text-white font-medium px-3 py-1.5 rounded-lg">
+            Guardar como
+          </button>
+          <button id="btnExportProjectFile" type="button" class="text-xs bg-slate-800 hover:bg-slate-700 text-white px-2.5 py-1.5 rounded-lg" title="Guardar proyecto actual en un archivo portátil .vcs.json">
+            ↓ Respaldar .vcs
+          </button>
+          <label class="text-xs bg-sky-600 hover:bg-sky-700 text-white px-2.5 py-1.5 rounded-lg cursor-pointer">
+            ↑ Abrir .vcs
+            <input id="importProjectFileInput" type="file" accept=".json,.vcs" class="hidden" />
+          </label>
+        </div>
+        <!-- AES-256-GCM Encrypted Vault (.vcs.enc) -->
+        <div class="border-t border-slate-200 pt-2 flex flex-wrap gap-2 items-center">
+          <input id="vaultPasswordInput" type="password" class="flex-1 min-w-[160px] border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none" placeholder="Contraseña para bóveda cifrada AES-256-GCM..." />
+          <button id="btnExportEncrypted" type="button" class="text-xs bg-emerald-700 hover:bg-emerald-800 text-white font-medium px-2.5 py-1.5 rounded-lg" title="Cifrar y descargar archivo .vcs.enc con AES-256-GCM">
+            🔒 Respaldar .vcs.enc
+          </button>
+          <label class="text-xs bg-indigo-700 hover:bg-indigo-800 text-white font-medium px-2.5 py-1.5 rounded-lg cursor-pointer" title="Abrir archivo cifrado .vcs.enc con tu contraseña">
+            🔓 Abrir .vcs.enc
+            <input id="importEncryptedInput" type="file" accept=".enc,.vcs.enc" class="hidden" />
+          </label>
+        </div>
+
+        <!-- ☁️ Módulo OneDrive / Carpeta Sincronizada / Liga Remota -->
+        <div class="border-t border-slate-200 pt-2.5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-sky-900">☁️ Conector OneDrive y Repositorio en la Nube</span>
+            <span id="oneDriveFolderStatus" class="text-[10px] text-slate-500">Sin carpeta vinculada</span>
+          </div>
+          <div class="flex flex-wrap gap-2 items-center">
+            <button id="btnLinkOneDriveFolder" type="button" class="text-xs bg-sky-700 hover:bg-sky-800 text-white font-medium px-2.5 py-1.5 rounded-lg" title="Vincula tu carpeta local sincronizada con OneDrive en Windows o Mac">
+              📂 Vincular carpeta OneDrive
+            </button>
+            <input id="oneDriveFallbackDirInput" type="file" webkitdirectory multiple class="hidden" />
+            <button id="btnSaveToOneDriveFolder" type="button" class="hidden text-xs bg-emerald-700 hover:bg-emerald-800 text-white font-medium px-2.5 py-1.5 rounded-lg">
+              💾 Guardar en OneDrive
+            </button>
+            <button id="btnToggleMsGraph" type="button" class="text-[11px] text-sky-700 hover:underline font-medium">
+              Configurar Microsoft Graph (OAuth)
+            </button>
+          </div>
+          <div class="flex gap-2">
+            <input id="cloudRepoLinkInput" type="url" class="flex-1 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-sky-500 focus:outline-none" placeholder="Pega liga HTTPS de repositorio (.vcs.json, .vcs.enc o .txt)..." />
+            <button id="btnFetchCloudLink" type="button" class="text-xs bg-slate-900 hover:bg-slate-800 text-white px-3 py-1.5 rounded-lg font-medium shrink-0">
+              Conectar liga
+            </button>
+          </div>
+          <div id="msGraphConfigBox" class="hidden bg-white border border-sky-200 rounded-lg p-2.5 space-y-1.5 text-[11px]">
+            <p class="text-slate-600">Para inicio de sesión directo en Microsoft OneDrive (sin pedir contraseñas), pega tu <strong>Application (Client) ID</strong> de Azure Entra ID:</p>
+            <div class="flex gap-2">
+              <input id="msGraphClientIdInput" type="text" class="flex-1 border border-slate-300 rounded px-2 py-1 text-xs" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" />
+              <button id="btnLaunchMsGraphOAuth" type="button" class="bg-sky-700 hover:bg-sky-800 text-white px-2.5 py-1 rounded font-medium shrink-0">
+                Conectar Microsoft
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Saved Projects List -->
+      <div id="projectsListContainer" class="flex-1 overflow-y-auto custom-scroll space-y-2 pr-1"></div>
+
+      <div class="flex items-center justify-between border-t border-slate-200 pt-2.5 shrink-0 text-[11px] text-slate-500">
+        <div class="flex items-center gap-2">
+          <button id="btnWipeSharedPC" type="button" class="text-[11px] bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-2.5 py-1 rounded-lg font-medium" title="Borra todos los proyectos guardados en esta PC compartida">
+            🧹 Limpiar PC compartida
+          </button>
+          <button id="btnConfirmWipePC" type="button" class="hidden text-[11px] bg-rose-600 hover:bg-rose-700 text-white px-2.5 py-1 rounded-lg font-semibold">
+            Confirmar borrado total
+          </button>
+        </div>
+        <button id="btnCreateBlankProject" type="button" class="text-xs bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold px-3 py-1.5 rounded-lg">
+          + Crear proyecto nuevo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legal & Independent Software Notice Modal -->
+  <div id="legalModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl space-y-3">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+        <h3 class="font-bold text-slate-900 text-sm">Aviso de Uso y Propiedad Intelectual</h3>
+        <button id="btnCloseLegal" type="button" class="text-slate-400 hover:text-slate-700 text-lg leading-none">&times;</button>
+      </div>
+      <div class="space-y-2 text-xs text-slate-700 leading-relaxed">
+        <p><strong>Software independiente:</strong> VeriCiencia Studio es una herramienta original de apoyo a la redacción científica y verificación de similitud basada en código propio y fuentes académicas abiertas (OpenAlex y Crossref). No está afiliada ni vinculada a plataformas comerciales de terceros.</p>
+        <p><strong>Normas técnicas:</strong> El catálogo integrado incluye únicamente referencias bibliográficas públicas (código y título de normas) con fines de citación académica y no almacena ni distribuye textos completos protegidos por derechos de autor.</p>
+        <p><strong>Responsabilidad del usuario:</strong> Cada investigador o estudiante es responsable de los documentos que carga, edita o exporta. Los indicadores de similitud y estilo son auxiliares de apoyo y no sustituyen el criterio académico humano.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Matriz de Consistencia Metodológica & Simulador de Defensa (Sinodal / Revisor #2) -->
+  <div id="matrixDefenseModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-3xl w-full p-5 shadow-xl space-y-4 max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-2.5 shrink-0">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-fuchsia-700">Rigor Científico y Examen de Grado</span>
+          <h3 class="font-bold text-slate-900 text-base">Matriz de Consistencia y Simulador de Sinodal (Revisor #2)</h3>
+        </div>
+        <button id="btnCloseMatrixDefense" type="button" class="text-slate-400 hover:text-slate-700 text-lg leading-none">&times;</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto custom-scroll space-y-4 pr-1">
+        <!-- Matriz de Consistencia -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">1. Matriz de Consistencia Metodológica Viva</h4>
+            <span id="matrixScoreBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Evaluando...</span>
+          </div>
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead class="bg-slate-100 text-slate-700">
+                <tr>
+                  <th class="p-2 border-b border-slate-200 w-1/4">Eje Metodológico</th>
+                  <th class="p-2 border-b border-slate-200">Extracto Detectado en tu Manuscrito</th>
+                  <th class="p-2 border-b border-slate-200 w-24">Estado</th>
+                </tr>
+              </thead>
+              <tbody id="matrixTableBody" class="divide-y divide-slate-200 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Simulador de Defensa / Revisor #2 -->
+        <div class="space-y-2 border-t border-slate-200 pt-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">2. Simulador de Defensa (Preguntas Críticas de Sinodal / Revisor #2)</h4>
+            <button id="btnRegenDefense" type="button" class="text-xs bg-fuchsia-700 hover:bg-fuchsia-800 text-white px-3 py-1 rounded-lg font-medium">
+              Generar Preguntas Críticas
+            </button>
+          </div>
+          <div id="defenseQuestionsList" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-4 right-4 bg-slate-900 text-white text-xs px-4 py-2.5 rounded-xl shadow-lg hidden z-50"></div>
 
   <script>
-    // Master Rules JSON (ITSLV Engineering Template + 8 Careers)
+    // OWASP XSS Sanitizer
+    function escapeHtml(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Master Rules JSON (VeriCiencia Engineering Template + 8 Careers)
     let MASTER_RULES = {
       rules_version: "2026.12.01",
-      institution: "Instituto Tecnológico Superior de Villa La Venta (ITSLV)",
+      institution: "Institución Académica / Universidad",
       careers: [
         {
           id: "industrias_alimentarias",
@@ -718,7 +978,7 @@
           name: "Ing. Petrolera",
           division: "División de Ingeniería Petrolera",
           degree: "Ingeniero(a) Petrolero(a)",
-          norms: ["API RP", "ASME Sec. VIII", "NOM-ASEA", "Lineamientos PEMEX"],
+          norms: ["API RP", "ASME Sec. VIII", "NOM-ASEA", "Normativa de Hidrocarburos"],
           annexes: "Datos de pozo/batería, balance de materia o simulación de flujo",
           delimiters: ["Etapa (perforación, producción o separación)", "Campo o instalación", "Variable operativa (presión, gasto, corte de agua)"]
         },
@@ -730,15 +990,51 @@
           norms: ["ASTM", "ASME", "NOM-005-STPS", "ISO 9001"],
           annexes: "Balances de masa y energía, hojas de datos de seguridad (HDS)",
           delimiters: ["Operación unitaria o reacción", "Condiciones de proceso (T, P, pH)", "Rendimiento o pureza esperada"]
+        },
+        {
+          id: "biologia",
+          name: "Biología y Biotecnología",
+          division: "Facultad / Área de Biología y Biotecnología",
+          degree: "Licenciado(a) / Maestro(a) en Biología",
+          norms: ["NOM-059-SEMARNAT", "NOM-062-ZOO", "Protocolo de Nagoya", "ISO 17025"],
+          annexes: "Bitácora de muestreo, claves taxonómicas, análisis estadístico (ANOVA/R)",
+          delimiters: ["Organismo, especie o tejido estudiado", "Variable biológica o ecológica", "Sitio de muestreo o laboratorio"]
+        },
+        {
+          id: "ciencias_salud",
+          name: "Ciencias de la Salud / Medicina",
+          division: "Facultad / Área de Ciencias de la Salud",
+          degree: "Médico / Licenciado(a) en Ciencias de la Salud",
+          norms: ["NOM-012-SSA3", "NOM-004-SSA3", "Declaración de Helsinki", "CONSORT / PRISMA"],
+          annexes: "Consentimiento informado, dictamen de Comité de Ética, datos clínicos anonimizados",
+          delimiters: ["Población o grupo clínico", "Intervención o factor de riesgo", "Desenlace clínico o epidemiológico"]
+        },
+        {
+          id: "derecho",
+          name: "Derecho y Ciencias Jurídicas",
+          division: "Facultad / Área de Derecho",
+          degree: "Licenciado(a) / Maestro(a) en Derecho",
+          norms: ["CPEUM", "Jurisprudencia SCJN", "CADH / Tratados Internacionales", "LFDA / LFPPI"],
+          annexes: "Cuadro comparativo legislativo, análisis de sentencias, propuesta de reforma",
+          delimiters: ["Figura jurídica o derecho analizado", "Marco normativo o jurisdicción", "Conflicto legal o laguna normativa"]
+        },
+        {
+          id: "educacion",
+          name: "Educación y Pedagogía",
+          division: "Facultad / Área de Educación",
+          degree: "Licenciado(a) / Maestro(a) en Educación",
+          norms: ["Ley General de Educación", "Marco Curricular Común", "Estándares UNESCO", "Ética Educativa"],
+          annexes: "Instrumentos validados (encuestas/rúbricas), consentimiento escolar, análisis psicométrico",
+          delimiters: ["Nivel educativo y población escolar", "Estrategia pedagógica o tecnológica", "Indicador de aprendizaje o desempeño"]
         }
       ]
     };
 
     const SECTIONS = [
       { id: "portada", label: "Portada", title: "Portada y Contraportada Institucional", hint: "Datos oficiales para portada, página de resguardo y comisión revisora (márgenes 1.5 cm)." },
-      { id: "indice_ilustraciones", label: "Índ. Fig/Tablas", title: "Índice de Ilustraciones y Tablas (Norma ITSLV)", hint: "Se genera automáticamente; si hay menos de 3 en cada uno, se fusionan en un solo índice." },
+      { id: "indice_ilustraciones", label: "Índ. Fig/Tablas", title: "Índice de Ilustraciones y Tablas (Formato Académico)", hint: "Se genera automáticamente; si hay menos de 3 en cada uno, se fusionan en un solo índice." },
       { id: "resumen", label: "Resumen", title: "Resumen", hint: "Máximo 2 cuartillas (~800 palabras). Expone problema, método y resultados principales." },
-      { id: "antecedentes", label: "1.1 Antecedentes", title: "1.1 Antecedentes", hint: "Contexto y problemáticas existentes. Regla ITSLV: NO mencionar la solución al problema aquí." },
+      { id: "antecedentes", label: "1.1 Antecedentes", title: "1.1 Antecedentes", hint: "Contexto y problemáticas existentes. Regla editorial: NO mencionar la solución al problema aquí." },
       { id: "planteamiento", label: "1.2 Planteamiento", title: "1.2 Planteamiento del Problema", hint: "Definición clara sin aportar soluciones, concluyendo con la(s) pregunta(s) de investigación." },
       { id: "objetivos", label: "1.3 Objetivos", title: "1.3 Objetivos (General y Específicos)", hint: "Iniciar con verbo en infinitivo, medibles y observables, sin explicar el 'cómo'." },
       { id: "delimitacion", label: "1.4 Delimitación", title: "1.4 Delimitación (Alcances y Limitaciones)", hint: "Espacio geográfico, tiempo, recursos y alcance real del proyecto." },
@@ -746,7 +1042,7 @@
       { id: "empresa", label: "1.6 Empresa", title: "1.6 Caracterización del Área", hint: "Antecedentes, logo, ubicación, misión, visión, política de calidad y organigrama." },
       { id: "marco", label: "Cap. II Marco", title: "CAPÍTULO II: Marco Referencial", hint: "2.1 Marco Teórico y 2.2 Marco Conceptual. Debe estar sustentado con citas APA 7." },
       { id: "metodologia", label: "Cap. III Metodología", title: "CAPÍTULO III: Desarrollo de la Metodología", hint: "Procedimiento paso a paso reproducible, fórmulas y referencia a evidencias en Anexos." },
-      { id: "resultados", label: "Cap. IV Resultados", title: "CAPÍTULO IV: Pruebas y Resultados", hint: "Regla ITSLV: redactar en tiempo PASADO y rotular Ilustración No. X.Y. / Tabla No. X.Y. con Fuente." },
+      { id: "resultados", label: "Cap. IV Resultados", title: "CAPÍTULO IV: Pruebas y Resultados", hint: "Regla editorial: redactar en tiempo PASADO y rotular Ilustración No. X.Y. / Tabla No. X.Y. con Fuente." },
       { id: "conclusiones", label: "Cap. V Conclusiones", title: "CAPÍTULO V: Conclusiones y Trabajos Futuros", hint: "Redacción fluida ligada a los objetivos (no lista de conceptos sueltos) + recomendaciones." },
       { id: "bibliografia", label: "Bibliografía", title: "Bibliografía (Formato APA 7)", hint: "Lista generada automáticamente desde tus citas insertadas." }
     ];
@@ -755,7 +1051,9 @@
       "en la actualidad", "hoy en día", "es fundamental destacar", "juega un papel crucial",
       "desempeña un papel fundamental", "de suma importancia", "en conclusión, podemos afirmar",
       "a lo largo de la historia", "cabe mencionar que", "es importante señalar que",
-      "en un mundo cada vez más", "sin lugar a dudas", "resulta imprescindible"
+      "en un mundo cada vez más", "sin lugar a dudas", "resulta imprescindible",
+      "delve into", "plays a pivotal role", "it is crucial to note", "in today's rapidly evolving",
+      "underscore the importance", "a testament to", "navigating the complexities"
     ];
 
     // App State
@@ -783,18 +1081,19 @@
     // Persistence helpers
     function saveState() {
       try {
-        localStorage.setItem("itslv_studio_v1", JSON.stringify(state));
+        localStorage.setItem("vericiencia_studio_v1", JSON.stringify(state));
+        if (typeof syncCurrentProjectToLibrary === "function") syncCurrentProjectToLibrary();
       } catch (e) {}
     }
 
     function loadState() {
       try {
-        const raw = localStorage.getItem("itslv_studio_v1");
+        const raw = localStorage.getItem("vericiencia_studio_v1");
         if (raw) {
           const parsed = JSON.parse(raw);
           state = { ...state, ...parsed };
         }
-        const savedRules = localStorage.getItem("itslv_master_rules_v1");
+        const savedRules = localStorage.getItem("vericiencia_master_rules_v1");
         if (savedRules) {
           MASTER_RULES = JSON.parse(savedRules);
         }
@@ -870,8 +1169,8 @@
       box.innerHTML = filtered.map((n, idx) => `
         <div class="flex items-start justify-between gap-2 p-1.5 rounded-lg border ${n.custom ? "bg-emerald-50/70 border-emerald-200" : "bg-slate-50 border-slate-200"} text-[11px]">
           <div class="min-w-0">
-            <span class="font-semibold text-slate-800">${n.code}</span>${n.recommended ? ' <span class="text-[10px] bg-indigo-100 text-indigo-800 px-1.5 py-0.2 rounded font-medium">★ Recomendada</span>' : ''}${n.custom ? ' <span class="text-[10px] text-emerald-700 font-medium">(Local)</span>' : ''}
-            <p class="text-slate-500 truncate" title="${n.desc}">${n.desc}</p>
+            <span class="font-semibold text-slate-800">${escapeHtml(n.code)}</span>${n.recommended ? ' <span class="text-[10px] bg-indigo-100 text-indigo-800 px-1.5 py-0.2 rounded font-medium">★ Recomendada</span>' : ''}${n.custom ? ' <span class="text-[10px] text-emerald-700 font-medium">(Local)</span>' : ''}
+            <p class="text-slate-500 truncate" title="${n.desc}">${escapeHtml(n.desc)}</p>
           </div>
           <div class="flex gap-1 shrink-0">
             <button data-norm-code="${n.code}" type="button" class="btn-insert-norm px-1.5 py-0.5 bg-slate-800 hover:bg-slate-700 text-white rounded text-[10px]" title="Insertar referencia en editor">Citar</button>
@@ -973,6 +1272,7 @@
       if (sec.id === "portada") {
         coverForm.classList.remove("hidden");
         document.getElementById("metaTitle").value = state.meta.title || "";
+        if (document.getElementById("metaInstitution")) document.getElementById("metaInstitution").value = state.meta.institution || "";
         document.getElementById("metaStudent").value = state.meta.student || "";
         document.getElementById("metaCompany").value = state.meta.company || "";
         document.getElementById("metaAdvisor1").value = state.meta.advisor1 || "";
@@ -997,6 +1297,8 @@
       checkInlineRules();
       renderRefRepoBadges();
     updateLiveTelemetry();
+    try { confidentialMode = localStorage.getItem("vericiencia_confidential_mode") === "1"; } catch (e) {}
+    updateConfidentialUI();
     updateConnectionStatus(false);
     updateAuthorshipUI();
     if (document.getElementById("levelSelect")) document.getElementById("levelSelect").value = state.level || "residencia";
@@ -1046,19 +1348,19 @@
       let warnings = [];
       if (secId === "resumen") {
         const words = text.split(/\s+/).length;
-        if (words > 800) warnings.push("El Resumen supera las 2 cuartillas máximas (~800 palabras) permitidas por la plantilla ITSLV.");
+        if (words > 800) warnings.push("El Resumen supera las 2 cuartillas máximas (~800 palabras) permitidas por el estándar académico.");
       }
       if (secId === "antecedentes" && /\b(soluci[oó]n|proponemos|se implementar[aá]|nuestro sistema resolver[aá])\b/i.test(text)) {
-        warnings.push("Regla ITSLV 1.1: En Antecedentes NO debes mencionar todavía la solución al problema.");
+        warnings.push("Regla metodológica 1.1: En Antecedentes NO debes mencionar todavía la solución al problema.");
       }
       if (secId === "planteamiento" && !text.includes("?")) {
-        warnings.push("Regla ITSLV 1.2: El Planteamiento debe concluir con al menos una pregunta de investigación (¿...?).");
+        warnings.push("Regla metodológica 1.2: El Planteamiento debe concluir con al menos una pregunta de investigación (¿...?).");
       }
       if (secId === "marco" && !/\([A-ZÁÉÍÓÚÑ][a-zA-Záéíóúñ\s&.,]+,\s*\d{4}\)/.test(text)) {
-        warnings.push("Regla ITSLV Cap. II: El Marco Referencial debe incluir citas en formato APA 7, ej. (Apellido, Año).");
+        warnings.push("Regla metodológica Cap. II: El Marco Referencial debe incluir citas en formato APA 7, ej. (Apellido, Año).");
       }
       if (secId === "resultados" && /\b(se realizar[aá]|implementaremos|vamos a|evaluaremos)\b/i.test(text)) {
-        warnings.push("Regla ITSLV Cap. IV: Pruebas y Resultados debe redactarse en tiempo PASADO (ej. 'se realizó', 'se obtuvo').");
+        warnings.push("Regla metodológica Cap. IV: Pruebas y Resultados debe redactarse en tiempo PASADO (ej. 'se realizó', 'se obtuvo').");
       }
 
       if (warnings.length > 0) {
@@ -1074,7 +1376,7 @@
       document.getElementById("tab-" + tabName).classList.remove("hidden");
       document.querySelectorAll(".copilot-tab").forEach(b => {
         const active = b.dataset.tab === tabName;
-        b.className = `copilot-tab py-2.5 px-1 border-b-2 text-xs font-medium ${
+        b.className = `copilot-tab py-2.5 px-1 border-b-2 text-[11px] font-medium ${
           active ? "border-emerald-600 text-emerald-700 bg-emerald-50/50" : "border-transparent text-slate-600 hover:text-slate-900"
         }`;
       });
@@ -1115,6 +1417,7 @@
 
     // Online Literature Search (OpenAlex + Crossref CORS APIs)
     async function searchAcademicLiterature() {
+      if (!isNetworkAllowed()) return;
       const query = document.getElementById("searchQueryInput").value.trim();
       if (!query) { showToast("Escribe un tema para buscar literatura"); return; }
 
@@ -1126,8 +1429,12 @@
 
       const results = [];
       try {
-        const langFilter = spanishOnly ? "&filter=language:es" : "";
-        const oaUrl = `https://api.openalex.org/works?search=${encodeURIComponent(query)}${langFilter}&per-page=6`;
+        const mxOnly = document.getElementById("chkMexicoCinvestav")?.checked;
+        const filters = [];
+        if (spanishOnly) filters.push("language:es");
+        if (mxOnly) filters.push("authorships.countries:MX");
+        const filterParam = filters.length ? "&filter=" + filters.join(",") : "";
+        const oaUrl = `https://api.openalex.org/works?search=${encodeURIComponent(query)}${filterParam}&per-page=6`;
         const crUrl = `https://api.crossref.org/works?query=${encodeURIComponent(query)}&rows=5`;
 
         const [oaRes, crRes] = await Promise.allSettled([
@@ -1197,10 +1504,10 @@
         <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm space-y-1.5">
           <div class="flex items-center justify-between gap-2">
             <span class="text-[10px] font-semibold uppercase px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">${r.origin} · ${r.year}</span>
-            ${r.doi ? `<a href="${r.doi}" target="_blank" rel="noopener" class="text-[11px] text-blue-600 hover:underline">DOI verificado ↗</a>` : `<span class="text-[11px] text-slate-400">Sin DOI</span>`}
+            ${r.doi ? `<a href="${r.doi}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-blue-600 hover:underline">DOI verificado ↗</a>` : `<span class="text-[11px] text-slate-400">Sin DOI</span>`}
           </div>
-          <h4 class="text-xs font-semibold text-slate-900 leading-snug">${r.title}</h4>
-          <p class="text-[11px] text-slate-500">${r.authors.join(", ")} — <em>${r.source}</em></p>
+          <h4 class="text-xs font-semibold text-slate-900 leading-snug">${escapeHtml(r.title)}</h4>
+          <p class="text-[11px] text-slate-500">${escapeHtml(r.authors.join(", "))} — <em>${escapeHtml(r.source)}</em></p>
           <div class="pt-1 flex gap-2">
             <button data-cite-idx="${idx}" type="button" class="btn-cite text-[11px] bg-slate-900 hover:bg-slate-800 text-white px-2.5 py-1 rounded-md font-medium">
               + Citar en APA 7
@@ -1289,7 +1596,7 @@
       const findingsEl = document.getElementById("plagiarismFindings");
       findingsEl.innerHTML = `<div class="text-xs text-slate-500">Analizando n-gramas contra repositorio local y OpenAlex...</div>`;
       const minRun = document.getElementById("chkExclShort")?.checked ? 5 : 4;
-      const filteredText = applyTurnitinExclusions(text);
+      const filteredText = applyAcademicExclusions(text);
 
       // 1. Exact Word-Span Local Repo Check
       const localRes = computeWordSpanAgainstSources(filteredText, state.localRepo || [], minRun);
@@ -1298,7 +1605,7 @@
 
       // 2. Exact Word-Span Web Check via OpenAlex
       const webSources = [];
-      try {
+      if (!confidentialMode) try {
         const sampleWords = filteredText.split(/\s+/).slice(0, 14).join(" ");
         const res = await fetch(`https://api.openalex.org/works?search=${encodeURIComponent(sampleWords)}&per-page=6`).then(r => r.json());
         (res.results || []).forEach(w => {
@@ -1319,10 +1626,10 @@
 
       let html = "";
       localRes.details.forEach(m => {
-        html += `<div class="bg-rose-50 border border-rose-200 rounded-lg p-2.5 text-xs space-y-1"><div><strong>Coincidencia local (${m.pct}% · ${m.matchedWords} pal.):</strong> ${m.name}</div><div class="text-[11px] text-slate-600 italic">"...${m.snippet}..."</div></div>`;
+        html += `<div class="bg-rose-50 border border-rose-200 rounded-lg p-2.5 text-xs space-y-1"><div><strong>Coincidencia local (${m.pct}% · ${m.matchedWords} pal.):</strong> ${escapeHtml(m.name)}</div><div class="text-[11px] text-slate-600 italic">"...${escapeHtml(m.snippet)}..."</div></div>`;
       });
       webRes.details.forEach(m => {
-        html += `<div class="bg-amber-50 border border-amber-200 rounded-lg p-2.5 text-xs space-y-1"><div><strong>Coincidencia web (${m.pct}% · ${m.matchedWords} pal.):</strong> ${m.name} ${m.doi ? `<a href="${m.doi}" target="_blank" class="text-blue-600 underline">Ver ↗</a>` : ""}</div><div class="text-[11px] text-slate-600 italic">"...${m.snippet}..."</div></div>`;
+        html += `<div class="bg-amber-50 border border-amber-200 rounded-lg p-2.5 text-xs space-y-1"><div><strong>Coincidencia web (${m.pct}% · ${m.matchedWords} pal.):</strong> ${m.name} ${m.doi ? `<a href="${m.doi}" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline">Ver ↗</a>` : ""}</div><div class="text-[11px] text-slate-600 italic">"...${escapeHtml(m.snippet)}..."</div></div>`;
       });
       if (!html) {
         html = `<div class="bg-emerald-50 border border-emerald-200 rounded-lg p-3 text-xs text-emerald-800">Sin coincidencias significativas detectadas en las fuentes consultadas.</div>`;
@@ -1330,7 +1637,7 @@
       findingsEl.innerHTML = html;
     });
 
-    // Humanizer & ITSLV Audit
+    // Humanizer & VeriCiencia Audit
     function runHumanizerAudit() {
       const text = (state.texts[state.activeSection] || "").trim();
       const career = getCurrentCareer();
@@ -1354,7 +1661,7 @@
 
       const words = lower.match(/[a-záéíóúñü]+/g) || [];
       const uniqueRatio = words.length ? (new Set(words).size / words.length) : 0;
-      const hasNormOrData = /\d+|NOM-|ISO|API|ASME|IEC|ASTM|\(\w+,\s*\d{4}\)/.test(text);
+      const hasNormOrData = /\d+(\.\d+)?\s*(%|°C|MPa|psi|mg\/L|ppm|nm|kW|bar|kg|m3)|et al\.|p\s*[<≤]\s*0\.|NOM-|ISO|API|ASME|IEC|ASTM|\([A-ZÁÉÍÓÚÑ][^)]*\d{4}\)/.test(text);
 
       let score = 85;
       score -= foundCliches.length * 10;
@@ -1384,18 +1691,18 @@
         tips.push(`<div class="p-2.5 bg-emerald-50 border border-emerald-200 rounded-lg">Buen equilibrio entre vocabulario técnico, ritmo natural y datos concretos.</div>`);
       }
       sugEl.innerHTML = tips.join("");
-      renderITSLVChecklist();
+      renderAcademicChecklist();
     updateLiveTelemetry();
     }
 
-    function renderITSLVChecklist() {
+    function renderAcademicChecklist() {
       const checks = [
         { label: "Portada y Comisión Revisora completas", ok: Boolean(state.meta.title && state.meta.student) },
         { label: "Resumen dentro del límite (<= 2 cuartillas)", ok: (state.texts.resumen || "").split(/\s+/).length <= 800 },
         { label: "1.2 Planteamiento incluye pregunta de investigación", ok: (state.texts.planteamiento || "").includes("?") },
         { label: "Al menos 1 cita APA 7 verificada", ok: state.references.length > 0 }
       ];
-      document.getElementById("itslvChecklist").innerHTML = checks.map(c => `
+      document.getElementById("academicChecklist").innerHTML = checks.map(c => `
         <div class="flex items-center gap-2">
           <span class="${c.ok ? "text-emerald-600" : "text-slate-400"}">${c.ok ? "✔" : "○"}</span>
           <span class="${c.ok ? "text-slate-800" : "text-slate-500"}">${c.label}</span>
@@ -1471,11 +1778,11 @@
       const list = document.getElementById("figIndexList");
       const fused = imgs.length < 3 && tabs.length < 3;
       note.textContent = fused
-        ? `Regla ITSLV activa: Tienes ${imgs.length} ilustración(es) y ${tabs.length} tabla(s) (menos de 3). Se fusionan en un solo "Índice de ilustraciones y tablas".`
-        : `Regla ITSLV activa: Tienes ${imgs.length} ilustración(es) y ${tabs.length} tabla(s). Se generan índices separados (numeración romana).`;
+        ? `Regla editorial activa: Tienes ${imgs.length} ilustración(es) y ${tabs.length} tabla(s) (menos de 3). Se fusionan en un solo "Índice de ilustraciones y tablas".`
+        : `Regla editorial activa: Tienes ${imgs.length} ilustración(es) y ${tabs.length} tabla(s). Se generan índices separados (numeración romana).`;
 
       if (imgs.length === 0 && tabs.length === 0) {
-        list.innerHTML = `<p class="text-xs text-slate-400 italic">Aún no has agregado ilustraciones ni tablas. Usa "+ Ilustración" o "+ Tabla ITSLV" en cualquier capítulo.</p>`;
+        list.innerHTML = `<p class="text-xs text-slate-400 italic">Aún no has agregado ilustraciones ni tablas. Usa "+ Ilustración" o "+ Tabla" en cualquier capítulo.</p>`;
         return;
       }
       const imgHtml = imgs.map(img => {
@@ -1551,7 +1858,29 @@
 
       if (file) {
         const reader = new FileReader();
-        reader.onload = ev => finalizeInsert(ev.target.result);
+        reader.onload = ev => {
+          const imgObj = new Image();
+          imgObj.onload = () => {
+            const maxDim = 1200;
+            let w = imgObj.width, h = imgObj.height;
+            if (w > maxDim || h > maxDim) {
+              const scale = maxDim / Math.max(w, h);
+              w = Math.round(w * scale);
+              h = Math.round(h * scale);
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(imgObj, 0, 0, w, h);
+            const compressed = canvas.toDataURL("image/jpeg", 0.8);
+            finalizeInsert(compressed);
+          };
+          imgObj.onerror = () => finalizeInsert(ev.target.result);
+          imgObj.src = ev.target.result;
+        };
         reader.readAsDataURL(file);
       } else {
         finalizeInsert("");
@@ -1559,7 +1888,7 @@
     });
 
     // Cover & Textarea bindings
-    ["metaTitle", "metaStudent", "metaCompany", "metaAdvisor1", "metaAdvisor2", "metaRev1", "metaRev2", "metaRev3", "metaDate"].forEach(id => {
+    ["metaTitle", "metaInstitution", "metaStudent", "metaCompany", "metaAdvisor1", "metaAdvisor2", "metaRev1", "metaRev2", "metaRev3", "metaDate"].forEach(id => {
       document.getElementById(id).addEventListener("input", e => {
         const key = id.replace("meta", "").toLowerCase();
         state.meta[key] = e.target.value;
@@ -1594,15 +1923,15 @@
       state.careerId = "petrolera";
       state.meta = {
         title: "Diagnóstico y optimización del tratamiento de agua de producción para inyección en recuperación secundaria",
-        student: "Víctor Hugo Jiménez Hernández",
-        company: "Batería de Separación Rodador, PEMEX",
+        student: "Investigador Ejemplo",
+        company: "Planta de Separación de Hidrocarburos (Ejemplo)",
         advisor1: "M.C. Asesor Interno Ejemplo",
         advisor2: "Ing. Asesor Externo Ejemplo",
         rev1: "Ing. Revisor 1", rev2: "Ing. Revisor 2", rev3: "M.I. Revisor 3",
         date: "Diciembre, 2026"
       };
       state.texts.antecedentes = "En la actualidad, los campos maduros de la región sur presentan un incremento sostenido en el corte de agua, lo cual es de suma importancia para la operación de las baterías de separación. Hoy en día, el manejo deficiente de sólidos suspendidos y grasas residuales genera taponamientos en pozos inyectores.";
-      state.texts.planteamiento = "El agua congénita separada en la Batería Rodador supera los límites de sólidos suspendidos totales antes de su reinyección, incrementando la presión en cabeza de pozo. ¿Qué parámetros fisicoquímicos y etapas de filtración deben ajustarse para cumplir con los criterios de calidad de inyección?";
+      state.texts.planteamiento = "El agua congénita separada en la la planta de separación supera los límites de sólidos suspendidos totales antes de su reinyección, incrementando la presión en cabeza de pozo. ¿Qué parámetros fisicoquímicos y etapas de filtración deben ajustarse para cumplir con los criterios de calidad de inyección?";
       state.activeSection = "antecedentes";
       saveState();
       renderCareers();
@@ -1628,7 +1957,7 @@
         const data = await fetch(url).then(r => r.json());
         if (data.careers && data.rules_version) {
           MASTER_RULES = data;
-          try { localStorage.setItem("itslv_master_rules_v1", JSON.stringify(MASTER_RULES)); localStorage.setItem("itslv_remote_json_url", url); } catch (e) {}
+          try { localStorage.setItem("vericiencia_master_rules_v1", JSON.stringify(MASTER_RULES)); localStorage.setItem("vericiencia_remote_json_url", url); } catch (e) {}
           renderCareers();
           showToast(`Normas actualizadas en línea a v${MASTER_RULES.rules_version}`);
         } else {
@@ -1646,7 +1975,7 @@
       if (!career.norms.includes(val)) {
         career.norms.push(val);
         MASTER_RULES.rules_version = new Date().toISOString().slice(0, 10).replace(/-/g, ".");
-        try { localStorage.setItem("itslv_master_rules_v1", JSON.stringify(MASTER_RULES)); } catch (e) {}
+        try { localStorage.setItem("vericiencia_master_rules_v1", JSON.stringify(MASTER_RULES)); } catch (e) {}
         renderCareers();
         document.getElementById("newNormInput").value = "";
         showToast(`Norma "${val}" agregada a ${career.name}`);
@@ -1657,11 +1986,11 @@
       const blob = new Blob([JSON.stringify(MASTER_RULES, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "itslv_master_rules.json";
+      a.download = "vericiencia_master_rules.json";
       a.click();
     });
 
-    // Export Word (.doc) formatted with ITSLV structure
+    // Export Word (.doc) formatted with VeriCiencia structure
     document.getElementById("btnExportWord").addEventListener("click", () => {
       const c = getCurrentCareer();
       const m = state.meta;
@@ -1686,7 +2015,7 @@
         <style>body{font-family:Arial,sans-serif;font-size:12pt;margin:2.5cm;} h1,h2{font-family:Arial,sans-serif;}</style></head>
         <body>
           <div style="text-align:center;">
-            <h3>INSTITUTO TECNOLÓGICO SUPERIOR DE VILLA LA VENTA</h3>
+            <h3>${(m.institution || "NOMBRE DE LA INSTITUCIÓN / UNIVERSIDAD").toUpperCase()}</h3>
             <h4>${c.division.toUpperCase()}</h4><br><br>
             <h2>${(m.title || "TÍTULO DEL INFORME DE RESIDENCIA").toUpperCase()}</h2><br>
             <p>Informe de Residencia para la obtención del título de:</p>
@@ -1694,7 +2023,7 @@
             <p>Presenta:<br><strong>${m.student || "Nombre del alumno"}</strong></p><br>
             <p>Asesores:<br>${m.advisor1 || "Asesor 1"}<br>${m.advisor2 || "Asesor 2"}</p><br>
             <p>Comisión Revisora:<br>${m.rev1 || "Revisor 1"}<br>${m.rev2 || "Revisor 2"}<br>${m.rev3 || "Revisor 3"}</p><br>
-            <p>La Venta, Huimanguillo, Tabasco. &nbsp;&nbsp;&nbsp; ${m.date || "2026"}</p>
+            <p>Ciudad, Estado / País. &nbsp;&nbsp;&nbsp; ${m.date || "2026"}</p>
           </div>
           ${figIndexHtml}
           ${secHtml}
@@ -1704,9 +2033,9 @@
       const blob = new Blob(["\ufeff", docHtml], { type: "application/msword" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `Informe_Residencia_ITSLV_${c.id}.doc`;
+      a.download = `Documento_VeriCiencia_${c.id}.doc`;
       a.click();
-      showToast("Documento Word (.doc) exportado con formato ITSLV");
+      showToast("Documento Word (.doc) exportado con formato VeriCiencia");
     });
 
     // Local Norms Comparison & Online Search
@@ -1790,7 +2119,7 @@
           const yr = it.published?.["date-parts"]?.[0]?.[0] || "s.f.";
           const title = it.title?.[0] || "Documento técnico";
           const link = it.DOI ? `https://doi.org/${it.DOI}` : "#";
-          return `<div class="p-1.5 bg-white border border-blue-200 rounded"><span class="font-semibold text-blue-800">${yr}</span> · ${title} ${it.DOI ? `<a href="${link}" target="_blank" class="text-blue-600 underline">DOI ↗</a>` : ""}</div>`;
+          return `<div class="p-1.5 bg-white border border-blue-200 rounded"><span class="font-semibold text-blue-800">${yr}</span> · ${title} ${it.DOI ? `<a href="${link}" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline">DOI ↗</a>` : ""}</div>`;
         }).join("");
       } catch (err) {
         resBox.innerHTML = `<div class="text-rose-600">Error al consultar en línea.</div>`;
@@ -1818,7 +2147,7 @@
       const words = lower.match(/[a-záéíóúñü]+/g) || [];
       const uniqueRatio = words.length ? (new Set(words).size / words.length) : 0;
       const foundCliches = AI_CLICHES_ES.filter(c => lower.includes(c));
-      const hasTechAnchor = /\d+|NOM-|ISO|API|ASME|IEC|ASTM|\(\w+,\s*\d{4}\)/.test(clean);
+      const hasTechAnchor = /\d+(\.\d+)?\s*(%|°C|MPa|psi|mg\/L|ppm|nm|kW|bar|kg|m3)|et al\.|p\s*[<≤]\s*0\.|NOM-|ISO|API|ASME|IEC|ASTM|\([A-ZÁÉÍÓÚÑ][^)]*\d{4}\)/.test(clean);
 
       let humanScore = 85 - foundCliches.length * 11;
       if (sentences.length >= 3 && stdDev < 3.5) humanScore -= 15;
@@ -1828,7 +2157,7 @@
       const aiRisk = 100 - humanScore;
 
       // Exact Word-Span check against local repository
-      const filteredForPlag = applyTurnitinExclusions(clean);
+      const filteredForPlag = applyAcademicExclusions(clean);
       const spanRes = computeWordSpanAgainstSources(filteredForPlag, state.localRepo || [], 5);
       const maxLocal = spanRes.pct / 100;
 
@@ -1927,7 +2256,7 @@
         } else {
           xBox.innerHTML = m.sentences.map(s => {
             const cls = s.status === "red" ? "bg-rose-100 border-l-2 border-rose-500" : s.status === "amber" ? "bg-amber-100 border-l-2 border-amber-500" : "bg-emerald-50 border-l-2 border-emerald-500";
-            return `<div class="px-2 py-1 rounded ${cls}"><span>${s.text}</span> <span class="text-[10px] text-slate-600 font-medium">(${s.reason})</span></div>`;
+            return `<div class="px-2 py-1 rounded ${cls}"><span>${escapeHtml(s.text)}</span> <span class="text-[10px] text-slate-600 font-medium">(${s.reason})</span></div>`;
           }).join("");
         }
       }
@@ -2029,7 +2358,7 @@
     });
 
 
-    // DOCX Importer & Intelligent ITSLV Section Splitter + Instant Full-Document Diagnostic
+    // DOCX Importer & Intelligent VeriCiencia Section Splitter + Instant Full-Document Diagnostic
     async function processManuscriptFile(file) {
       if (!file) return;
       if (typeof mammoth === "undefined") {
@@ -2283,8 +2612,8 @@
     }
 
 
-    // Turnitin-style Exclusion Filter
-    function applyTurnitinExclusions(raw) {
+    // Academic Exclusion Filter
+    function applyAcademicExclusions(raw) {
       let txt = raw || "";
       if (document.getElementById("chkExclQuotes")?.checked) {
         txt = txt.replace(/"[^"]*"|«[^»]*»/g, " ");
@@ -2316,6 +2645,10 @@
       const company = document.getElementById("wizCompany").value.trim() || "Empresa receptora";
       const prob = document.getElementById("wizProblem").value.trim() || "optimización de parámetros operativos conforme a la norma vigente";
 
+      syncCurrentProjectToLibrary();
+      const fresh = createEmptyProjectState(proj);
+      state = fresh;
+      currentProjectId = fresh.projectId;
       state.careerId = cId;
       const career = getCurrentCareer();
       const norm = career.norms[0] || "la normatividad aplicable";
@@ -2353,7 +2686,7 @@
       const q = inp.value.trim();
       if (!q) return;
       const log = document.getElementById("tutorChatLog");
-      log.innerHTML += `<div class="text-slate-900 bg-white p-2 rounded border border-slate-200"><strong>Tú:</strong> ${q}</div>`;
+      log.innerHTML += `<div class="text-slate-900 bg-white p-2 rounded border border-slate-200"><strong>Tú:</strong> ${escapeHtml(q)}</div>`;
       inp.value = "";
       log.scrollTop = log.scrollHeight;
 
@@ -2363,10 +2696,10 @@
       const apiKey = document.getElementById("geminiApiKeyInput").value.trim();
 
       let reply = "";
-      if (apiKey) {
+      if (apiKey && !confidentialMode) {
         try {
           const repoCtx = findRelevantRepoContext(q + " " + (state.meta.title || ""));
-          const prompt = `Eres un asesor metodológico del ITSLV para ${career.name}. El alumno trabaja en "${state.meta.title || "su proyecto"}" en la sección "${sec.title}". Borrador actual: "${draft}". ${repoCtx ? "Contexto de su repositorio propio: " + repoCtx : ""} Pregunta del alumno: "${q}". Responde en español, breve (máx 4 líneas), concreto y sin inventar citas.`;
+          const prompt = `Eres un asesor metodológico de VeriCiencia Studio para ${career.name}. El alumno trabaja en "${state.meta.title || "su proyecto"}" en la sección "${sec.title}". Borrador actual: "${draft}". ${repoCtx ? "Contexto de su repositorio propio: " + repoCtx : ""} Pregunta del alumno: "${q}". Responde en español, breve (máx 4 líneas), concreto y sin inventar citas.`;
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -2395,7 +2728,7 @@
         }
       }
 
-      log.innerHTML += `<div class="text-emerald-950 bg-emerald-50 p-2 rounded border border-emerald-200"><strong>Tutor VeriCiencia:</strong> ${reply}</div>`;
+      log.innerHTML += `<div class="text-emerald-950 bg-emerald-50 p-2 rounded border border-emerald-200"><strong>Tutor VeriCiencia:</strong> ${escapeHtml(reply)}</div>`;
       log.scrollTop = log.scrollHeight;
     }
 
@@ -2403,7 +2736,7 @@
     document.getElementById("tutorInput").addEventListener("keydown", e => { if (e.key === "Enter") askTutor(); });
 
     // Originality & Traceability Certificate Export
-    document.getElementById("btnExportCertificate").addEventListener("click", () => {
+    document.getElementById("btnExportCertificate").addEventListener("click", async () => {
       const c = getCurrentCareer();
       const rows = SECTIONS.filter(s => !["portada", "bibliografia", "indice_ilustraciones"].includes(s.id)).map(s => {
         const txt = (state.texts[s.id] || "").trim();
@@ -2413,17 +2746,31 @@
         return `<tr><td>${s.title}</td><td>${m.aiRisk}%</td><td>${m.localPlag}%</td><td>${g} alerta(s)</td></tr>`;
       }).join("");
 
+      const issuedIso = new Date().toISOString();
+      const canonicalPayload = JSON.stringify({
+        title: state.meta.title || "",
+        author: state.meta.student || "",
+        texts: state.texts || {},
+        authorship: state.authorship || {},
+        issuedIso
+      });
+      const sha256Seal = await computeSHA256Hex(canonicalPayload);
       const certHtml = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>VeriCiencia Studio · Certificado de Originalidad</title>
         <style>body{font-family:Arial,sans-serif;margin:40px;color:#1e293b} h1{font-size:18px;margin-bottom:4px} table{width:100%;border-collapse:collapse;margin-top:16px} th,td{border:1px solid #cbd5e1;padding:8px;font-size:12px;text-align:left} th{background:#f1f5f9}</style>
         </head><body>
         <h1>VERICIENCIA STUDIO · CERTIFICADO DE ORIGINALIDAD Y TRAZABILIDAD ACADÉMICA</h1>
-        <p><strong>Carrera:</strong> ${c.name} | <strong>Proyecto:</strong> ${state.meta.title || "Sin título"}</p>
-        <p><strong>Alumno:</strong> ${state.meta.student || "Sin especificar"} | <strong>Empresa:</strong> ${state.meta.company || "Sin especificar"}</p>
+        <p><strong>Carrera:</strong> ${c.name} | <strong>Proyecto:</strong> ${escapeHtml(state.meta.title || "Sin título")}</p>
+        <p><strong>Autor:</strong> ${escapeHtml(state.meta.student || "Sin especificar")} | <strong>Entidad / Empresa:</strong> ${escapeHtml(state.meta.company || "Sin especificar")}</p>
         <p><strong>Fecha de emisión:</strong> ${new Date().toLocaleString("es-MX")} | <strong>Citas APA 7 verificadas:</strong> ${state.references.length} | <strong>Ilustraciones/Tablas:</strong> ${(state.images||[]).length}/${(state.tables||[]).length}</p>
         <p><strong>Telemetría de Autoría (Prueba de Proceso):</strong> Escrito manualmente: ${(state.authorship||{}).typedChars||0} car. | Pegado: ${(state.authorship||{}).pastedChars||0} car. | Revisiones registradas: ${(state.authorship||{}).editCount||0} | Motor: Word-Span Exacto Calibrado.</p>
+        <p style="background:#f1f5f9;border:1px solid #cbd5e1;padding:8px;font-family:monospace;font-size:11px;word-break:break-all;"><strong>Sello Criptográfico SHA-256 (Prueba de Anterioridad e Integridad):</strong><br>${sha256Seal}</p>
         <table><thead><tr><th>Sección</th><th>Riesgo IA</th><th>Similitud Local</th><th>Gramática y Puntuación</th></tr></thead><tbody>${rows}</tbody></table>
         <h3 style="margin-top:20px;font-size:14px;">Fuentes APA 7 Verificadas</h3>
         <ul>${state.references.map(r => `<li style="font-size:11px;">${r.apa}</li>`).join("") || "<li>Sin referencias registradas</li>"}</ul>
+        <div style="margin-top:18px;padding:10px 12px;background:#f8fafc;border-left:3px solid #059669;font-size:11px;line-height:1.45;">
+          <strong>Declaración de Uso Ético de Herramientas de Asistencia (Estándar COPE):</strong><br>
+          El autor declara que la autoría intelectual, los datos, el análisis y las conclusiones de este manuscrito son de su entera responsabilidad. Las herramientas de asistencia de VeriCiencia Studio se emplearon únicamente como apoyo metodológico, verificación bibliográfica (DOIs), revisión gramatical y control de similitud, manteniendo la supervisión y criterio humano en todo el documento.
+        </div>
         <p style="margin-top:36px;font-size:12px;">______________________________ &nbsp;&nbsp;&nbsp;&nbsp; ______________________________<br>Firma del Alumno(a) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Vo. Bo. Asesor Interno</p>
         </body></html>`;
 
@@ -2499,7 +2846,7 @@
       if (!box) return;
       box.innerHTML = (state.localRepo || []).map((doc, idx) => `
         <span class="inline-flex items-center gap-1 text-[10px] bg-emerald-50 border border-emerald-200 text-emerald-800 px-2 py-0.5 rounded-full">
-          <span class="truncate max-w-[140px]" title="${doc.name}">${doc.name}</span>
+          <span class="truncate max-w-[140px]" title="${doc.name}">${escapeHtml(doc.name)}</span>
           <button data-rm-repo="${idx}" type="button" class="rm-repo-btn text-emerald-700 hover:text-rose-600 font-bold">&times;</button>
         </span>
       `).join("");
@@ -2583,12 +2930,12 @@
         if (triggerAutoSync) {
           showToast("Conexión a internet detectada. Funciones web y sincronización reactivadas.");
           try {
-            const savedUrl = localStorage.getItem("itslv_remote_json_url");
+            const savedUrl = localStorage.getItem("vericiencia_remote_json_url");
             if (savedUrl && savedUrl.startsWith("https://")) {
               fetch(savedUrl).then(r => r.json()).then(data => {
                 if (data && data.careers && data.rules_version && data.rules_version !== MASTER_RULES.rules_version) {
                   MASTER_RULES = data;
-                  localStorage.setItem("itslv_master_rules_v1", JSON.stringify(MASTER_RULES));
+                  localStorage.setItem("vericiencia_master_rules_v1", JSON.stringify(MASTER_RULES));
                   renderCareers();
                   showToast(`Normas actualizadas automáticamente a v${MASTER_RULES.rules_version}`);
                 }
@@ -2750,7 +3097,7 @@
     });
 
 
-    // Multi-Level Academic Presets (Residencia ITSLV, Maestría/Doctorado, Artículo IMRyD)
+    // Multi-Level Academic Presets (Residencia / Licenciatura, Maestría/Doctorado, Artículo IMRyD)
     const EXTRA_SECTIONS = {
       estado_arte: { id: "estado_arte", label: "Estado del Arte", title: "Estado del Arte (Revisión Sistemática)", hint: "Síntesis crítica de los últimos 5 años en Scopus/OpenAlex/SciELO identificando la brecha de conocimiento." },
       hipotesis: { id: "hipotesis", label: "Hipótesis", title: "Hipótesis de Investigación y Variables", hint: "Plantea H1 (investigación) y H0 (nula), indicando variables dependientes e independientes." },
@@ -2839,7 +3186,7 @@
           return `${cmd}{${escapeLatex(s.title)}}\n${txt}\n`;
         }).join("\n");
 
-      const texDoc = `${docClass}\n\\usepackage[utf8]{inputenc}\n\\usepackage[spanish]{babel}\n\\usepackage{graphicx}\n\\usepackage{hyperref}\n\\usepackage[margin=2.5cm]{geometry}\n\n\\title{${escapeLatex(m.title || "Proyecto de Investigación")}}\n\\author{${escapeLatex(m.student || "Investigador")} \\\\ ${escapeLatex(c.name)} -- ITSLV}\n\\date{${escapeLatex(m.date || "2026")}}\n\n\\begin{document}\n\\maketitle\n\\tableofcontents\n\n${bodyTex}\n\\bibliographystyle{${state.citationStyle === "ieee" ? "IEEEtran" : "apalike"}}\n\\bibliography{referencias}\n\\end{document}\n`;
+      const texDoc = `${docClass}\n\\usepackage[utf8]{inputenc}\n\\usepackage[spanish]{babel}\n\\usepackage{graphicx}\n\\usepackage{hyperref}\n\\usepackage[margin=2.5cm]{geometry}\n\n\\title{${escapeLatex(m.title || "Proyecto de Investigación")}}\n\\author{${escapeLatex(m.student || "Investigador")} \\\\ ${escapeLatex(c.name)} -- VeriCiencia Studio}\n\\date{${escapeLatex(m.date || "2026")}}\n\n\\begin{document}\n\\maketitle\n\\tableofcontents\n\n${bodyTex}\n\\bibliographystyle{${state.citationStyle === "ieee" ? "IEEEtran" : "apalike"}}\n\\bibliography{referencias}\n\\end{document}\n`;
 
       // Download .tex
       const aTex = document.createElement("a");
@@ -2877,12 +3224,1006 @@
       showToast(`Estilo bibliográfico cambiado a: ${e.target.options[e.target.selectedIndex].text}`);
     });
 
+
+    // Multi-Project Manager ("Mis Proyectos": Guardar como, Abrir, Historial Multi-Tesis)
+    let projectsIndex = [];
+    let currentProjectId = null;
+
+    function createEmptyProjectState(customName = "Proyecto sin título") {
+      return {
+        projectId: "proj_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        projectName: customName,
+        updatedAt: new Date().toISOString(),
+        careerId: state.careerId || "petrolera",
+        level: state.level || "residencia",
+        citationStyle: state.citationStyle || "apa7",
+        activeSection: "antecedentes",
+        meta: { title: customName === "Proyecto sin título" ? "" : customName, student: "", company: "", advisor1: "", advisor2: "", rev1: "", rev2: "", rev3: "", date: "Diciembre, 2026" },
+        texts: {},
+        references: [],
+        localRepo: [],
+        customNorms: {},
+        verifiedSections: {},
+        images: [],
+        tables: [],
+        authorship: { typedChars: 0, pastedChars: 0, editCount: 0, startedAt: new Date().toISOString() },
+        figCounter: 1,
+        tabCounter: 1
+      };
+    }
+
+    function syncCurrentProjectToLibrary() {
+      if (!currentProjectId) {
+        currentProjectId = state.projectId || ("proj_" + Date.now());
+        state.projectId = currentProjectId;
+      }
+      const displayName = (state.meta && state.meta.title && state.meta.title.trim())
+        ? state.meta.title.trim()
+        : (state.projectName || "Proyecto sin título");
+      state.projectName = displayName;
+      state.updatedAt = new Date().toISOString();
+
+      try {
+        localStorage.setItem("vericiencia_proj_data_" + currentProjectId, JSON.stringify(state));
+        const idx = projectsIndex.findIndex(p => p.id === currentProjectId);
+        const totalWords = Object.values(state.texts || {}).join(" ").trim().split(/\s+/).filter(Boolean).length;
+        const entry = {
+          id: currentProjectId,
+          name: displayName,
+          career: getCurrentCareer().name,
+          level: state.level || "residencia",
+          words: totalWords,
+          updatedAt: state.updatedAt
+        };
+        if (idx >= 0) projectsIndex[idx] = entry;
+        else projectsIndex.unshift(entry);
+        localStorage.setItem("vericiencia_projects_index_v1", JSON.stringify(projectsIndex));
+        localStorage.setItem("vericiencia_active_project_id", currentProjectId);
+      } catch (e) {}
+
+      const cntBadge = document.getElementById("projectsCountBadge");
+      if (cntBadge) cntBadge.textContent = projectsIndex.length || 1;
+    }
+
+    function initProjectsLibrary() {
+      try {
+        const rawIdx = localStorage.getItem("vericiencia_projects_index_v1");
+        projectsIndex = rawIdx ? JSON.parse(rawIdx) : [];
+        const activeId = localStorage.getItem("vericiencia_active_project_id");
+        if (activeId && projectsIndex.some(p => p.id === activeId)) {
+          const saved = localStorage.getItem("vericiencia_proj_data_" + activeId);
+          if (saved) {
+            state = { ...state, ...JSON.parse(saved) };
+            currentProjectId = activeId;
+          }
+        }
+      } catch (e) {}
+      if (!currentProjectId) {
+        currentProjectId = state.projectId || ("proj_" + Date.now());
+        state.projectId = currentProjectId;
+      }
+      syncCurrentProjectToLibrary();
+    }
+
+    function switchToProject(projId) {
+      syncCurrentProjectToLibrary();
+      try {
+        const raw = localStorage.getItem("vericiencia_proj_data_" + projId);
+        if (!raw) { showToast("No se encontraron datos de ese proyecto"); return; }
+        state = JSON.parse(raw);
+        currentProjectId = projId;
+        localStorage.setItem("vericiencia_active_project_id", projId);
+      } catch (e) { return; }
+
+      if (document.getElementById("levelSelect")) document.getElementById("levelSelect").value = state.level || "residencia";
+      if (document.getElementById("citationStyleSelect")) document.getElementById("citationStyleSelect").value = state.citationStyle || "apa7";
+      renderCareers();
+      renderSectionTabs();
+      renderActiveEditor();
+      renderRefRepoBadges();
+      renderAcademicChecklist();
+      updateAuthorshipUI();
+      updateLiveTelemetry();
+      document.getElementById("projectsModal").classList.add("hidden");
+      document.getElementById("projectsModal").classList.remove("flex");
+      showToast(`Proyecto cargado: ${state.projectName}`);
+    }
+
+    function renderProjectsModalList() {
+      syncCurrentProjectToLibrary();
+      const box = document.getElementById("projectsListContainer");
+      const sorted = [...projectsIndex].sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""));
+      if (sorted.length === 0) {
+        box.innerHTML = `<p class="text-xs text-slate-400 italic p-2">Sin proyectos guardados.</p>`;
+        return;
+      }
+      box.innerHTML = sorted.map(p => {
+        const isCurrent = p.id === currentProjectId;
+        const dt = p.updatedAt ? new Date(p.updatedAt).toLocaleString("es-MX", { dateStyle: "short", timeStyle: "short" }) : "";
+        return `
+          <div class="p-3 rounded-xl border flex flex-wrap items-center justify-between gap-2 ${
+            isCurrent ? "bg-teal-50 border-teal-300" : "bg-white border-slate-200 hover:bg-slate-50"
+          }">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-slate-900 truncate">${escapeHtml(p.name)}</span>
+                ${isCurrent ? '<span class="text-[10px] bg-teal-600 text-white px-2 py-0.5 rounded-full font-medium">Activo</span>' : ''}
+              </div>
+              <p class="text-[11px] text-slate-500 mt-0.5">${p.career} · ${p.words || 0} palabras · Editado: ${dt}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${!isCurrent ? `<button data-open-proj="${p.id}" type="button" class="btn-open-proj text-xs bg-slate-900 hover:bg-slate-800 text-white px-2.5 py-1 rounded-lg font-medium">Continuar</button>` : ''}
+              ${sorted.length > 1 ? `<button data-del-proj="${p.id}" type="button" class="btn-del-proj text-[11px] text-rose-600 hover:underline px-1.5">Eliminar</button>` : ''}
+            </div>
+          </div>`;
+      }).join("");
+
+      box.querySelectorAll(".btn-open-proj").forEach(b => {
+        b.addEventListener("click", () => switchToProject(b.dataset.openProj));
+      });
+      box.querySelectorAll(".btn-del-proj").forEach(b => {
+        b.addEventListener("click", () => {
+          const id = b.dataset.delProj;
+          projectsIndex = projectsIndex.filter(x => x.id !== id);
+          try {
+            localStorage.removeItem("vericiencia_proj_data_" + id);
+            localStorage.setItem("vericiencia_projects_index_v1", JSON.stringify(projectsIndex));
+          } catch (e) {}
+          if (id === currentProjectId && projectsIndex.length > 0) {
+            switchToProject(projectsIndex[0].id);
+          } else {
+            renderProjectsModalList();
+          }
+          showToast("Proyecto eliminado del historial");
+        });
+      });
+    }
+
+    document.getElementById("btnOpenProjects").addEventListener("click", () => {
+      renderProjectsModalList();
+      document.getElementById("projectsModal").classList.remove("hidden");
+      document.getElementById("projectsModal").classList.add("flex");
+    });
+    document.getElementById("btnCloseProjects").addEventListener("click", () => {
+      document.getElementById("projectsModal").classList.add("hidden");
+      document.getElementById("projectsModal").classList.remove("flex");
+    });
+
+    // Guardar como (clona el proyecto actual con un nuevo nombre)
+    document.getElementById("btnSaveAsProject").addEventListener("click", () => {
+      const newName = document.getElementById("saveAsNameInput").value.trim();
+      if (!newName) { showToast("Escribe un nombre para Guardar como"); return; }
+      syncCurrentProjectToLibrary();
+      const cloned = JSON.parse(JSON.stringify(state));
+      cloned.projectId = "proj_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+      cloned.projectName = newName;
+      cloned.meta.title = newName;
+      state = cloned;
+      currentProjectId = cloned.projectId;
+      syncCurrentProjectToLibrary();
+      document.getElementById("saveAsNameInput").value = "";
+      renderProjectsModalList();
+      renderActiveEditor();
+      showToast(`Guardado como "${newName}"`);
+    });
+
+    // Crear proyecto nuevo en blanco y abrir Asistente Paso 0
+    document.getElementById("btnCreateBlankProject").addEventListener("click", () => {
+      syncCurrentProjectToLibrary();
+      state = createEmptyProjectState("Nuevo Proyecto");
+      currentProjectId = state.projectId;
+      syncCurrentProjectToLibrary();
+      document.getElementById("projectsModal").classList.add("hidden");
+      document.getElementById("projectsModal").classList.remove("flex");
+      renderCareers();
+      renderSectionTabs();
+      renderActiveEditor();
+      renderRefRepoBadges();
+      updateAuthorshipUI();
+      updateLiveTelemetry();
+      document.getElementById("btnOpenWizard").click();
+    });
+
+    // Respaldar proyecto actual a archivo .vcs.json
+    document.getElementById("btnExportProjectFile").addEventListener("click", () => {
+      syncCurrentProjectToLibrary();
+      const safeName = (state.projectName || "proyecto").replace(/[^a-zA-Z0-9áéíóúñ_-]/g, "_").slice(0, 40);
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${safeName}.vcs.json`;
+      a.click();
+      showToast("Archivo de respaldo .vcs.json descargado");
+    });
+
+    // Abrir proyecto desde archivo .vcs.json
+    document.getElementById("importProjectFileInput").addEventListener("change", async e => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      try {
+        const parsed = JSON.parse(await f.text());
+        if (!parsed.texts && !parsed.meta) { showToast("Archivo de proyecto no válido"); return; }
+        syncCurrentProjectToLibrary();
+        parsed.projectId = "proj_" + Date.now();
+        state = parsed;
+        currentProjectId = parsed.projectId;
+        syncCurrentProjectToLibrary();
+        switchToProject(currentProjectId);
+      } catch (err) {
+        showToast("Error al abrir el archivo .vcs.json");
+      }
+      e.target.value = "";
+    });
+
+
+    // Legal Notice Modal
+    document.getElementById("btnOpenLegal").addEventListener("click", () => {
+      document.getElementById("legalModal").classList.remove("hidden");
+      document.getElementById("legalModal").classList.add("flex");
+    });
+    document.getElementById("btnCloseLegal").addEventListener("click", () => {
+      document.getElementById("legalModal").classList.add("hidden");
+      document.getElementById("legalModal").classList.remove("flex");
+    });
+
+
+    // Scientific Journal Finder v2 (Dual-Engine OpenAlex Works+Sources, Offline Fallback, Real Published Examples)
+    let _selectedJournal = null;
+
+    const OFFLINE_JOURNALS_CATALOG = [
+      { id: "S1", display_name: "Journal of Petroleum Science and Engineering (Geoenergy Science)", issn_l: "2949-8910", host_organization_name: "Elsevier", is_oa: false, apc_usd: 3450, country_code: "NL", summary_stats: { "2yr_mean_citedness": 5.2, h_index: 168 }, homepage_url: "https://www.sciencedirect.com/journal/geoenergy-science-and-engineering", tags: "petrolera petroleum oil gas separacion yacimientos recuperacion secundaria" },
+      { id: "S2", display_name: "SPE Journal", issn_l: "1086-055X", host_organization_name: "Society of Petroleum Engineers", is_oa: false, apc_usd: 0, country_code: "US", summary_stats: { "2yr_mean_citedness": 3.8, h_index: 145 }, homepage_url: "https://onepetro.org/SJ", tags: "petrolera petroleum reservoir production flow" },
+      { id: "S3", display_name: "Ingeniería Investigación y Tecnología", issn_l: "1405-7743", host_organization_name: "UNAM (México)", is_oa: true, apc_usd: 0, country_code: "MX", summary_stats: { "2yr_mean_citedness": 0.9, h_index: 22 }, homepage_url: "https://www.revistaingenieria.unam.mx/", tags: "ingenieria mexico industrial mecatronica sistemas quimica petrolera ambiental" },
+      { id: "S4", display_name: "Revista Internacional de Contaminación Ambiental", issn_l: "0188-4999", host_organization_name: "UNAM (México)", is_oa: true, apc_usd: 0, country_code: "MX", summary_stats: { "2yr_mean_citedness": 1.1, h_index: 31 }, homepage_url: "https://www.revistascca.unam.mx/rica/", tags: "ambiental agua contaminacion biologia mexico tratamiento" },
+      { id: "S5", display_name: "Revista Mexicana de Biodiversidad", issn_l: "1870-3453", host_organization_name: "UNAM (México)", is_oa: true, apc_usd: 0, country_code: "MX", summary_stats: { "2yr_mean_citedness": 1.3, h_index: 46 }, homepage_url: "https://revista.ib.unam.mx/", tags: "biologia ecologia especies mexico genetica" },
+      { id: "S6", display_name: "Water Research", issn_l: "0043-1354", host_organization_name: "Elsevier", is_oa: false, apc_usd: 4500, country_code: "GB", summary_stats: { "2yr_mean_citedness": 11.4, h_index: 370 }, homepage_url: "https://www.sciencedirect.com/journal/water-research", tags: "agua water tratamiento produccion ambiental quimica" },
+      { id: "S7", display_name: "IEEE Access", issn_l: "2169-3536", host_organization_name: "IEEE", is_oa: true, apc_usd: 1995, country_code: "US", summary_stats: { "2yr_mean_citedness": 3.9, h_index: 242 }, homepage_url: "https://ieeeaccess.ieee.org/", tags: "sistemas mecatronica control plc software inteligencia artificial" },
+      { id: "S8", display_name: "Revista Mexicana de Ingeniería Química", issn_l: "1665-2738", host_organization_name: "AMIDIQ / UAM (México)", is_oa: true, apc_usd: 0, country_code: "MX", summary_stats: { "2yr_mean_citedness": 1.5, h_index: 38 }, homepage_url: "https://rmiq.org/", tags: "quimica alimentos biotecnologia biologia mexico procesos" },
+      { id: "S9", display_name: "Salud Pública de México", issn_l: "0036-3634", host_organization_name: "INSP (México)", is_oa: true, apc_usd: 0, country_code: "MX", summary_stats: { "2yr_mean_citedness": 2.4, h_index: 72 }, homepage_url: "https://saludpublica.mx/", tags: "salud medicina epidemiologia clinica mexico hospital" },
+      { id: "S10", display_name: "Boletín Mexicano de Derecho Comparado", issn_l: "0041-8633", host_organization_name: "IIJ-UNAM (México)", is_oa: true, apc_usd: 0, country_code: "MX", summary_stats: { "2yr_mean_citedness": 0.9, h_index: 21 }, homepage_url: "https://revistas.juridicas.unam.mx/index.php/derecho-comparado", tags: "derecho juridico ley constitucional jurisprudencia mexico" },
+      { id: "S11", display_name: "Revista Mexicana de Investigación Educativa (RMIE)", issn_l: "1405-6666", host_organization_name: "COMIE (México)", is_oa: true, apc_usd: 0, country_code: "MX", summary_stats: { "2yr_mean_citedness": 1.4, h_index: 44 }, homepage_url: "https://www.comie.org.mx/revista/", tags: "educacion pedagogia docencia aprendizaje escolar mexico" }
+    ];
+
+    function estimateQuartile(citedness2yr, hIndex) {
+      if (citedness2yr >= 4.0 || hIndex >= 90) return { q: "Q1 (Est.)", cls: "bg-emerald-700 text-white" };
+      if (citedness2yr >= 2.0 || hIndex >= 45) return { q: "Q2 (Est.)", cls: "bg-sky-700 text-white" };
+      if (citedness2yr >= 0.8 || hIndex >= 20) return { q: "Q3 (Est.)", cls: "bg-amber-600 text-white" };
+      return { q: "Q4 (Est.)", cls: "bg-slate-600 text-white" };
+    }
+
+    async function loadJournalExamples(journal) {
+      const exBox = document.getElementById("journalExampleArticles");
+      if (!exBox) return;
+      exBox.innerHTML = `<p class="text-emerald-800 italic">Buscando artículos publicados reales en ${journal.display_name}...</p>`;
+
+      if (!navigator.onLine || !journal.id || !journal.id.startsWith("https://openalex.org/")) {
+        exBox.innerHTML = `<div class="p-2 bg-white border border-emerald-200 rounded">Estructura estándar IMRyD de esta revista: <strong>Título conciso (≤15 pal.) → Abstract estructurado (200–250 pal.) → 5 Keywords → 1. Introduction → 2. Materials & Methods → 3. Results → 4. Discussion → 5. Conclusions → References.</strong></div>`;
+        return;
+      }
+
+      try {
+        const shortId = journal.id.split("/").pop();
+        const wUrl = `https://api.openalex.org/works?filter=primary_location.source.id:${shortId}&sort=cited_by_count:desc&per-page=3`;
+        const wData = await fetch(wUrl).then(r => r.json());
+        const works = wData.results || [];
+        if (works.length === 0) {
+          exBox.innerHTML = `<p class="text-slate-600">No se recuperaron artículos de muestra; usa "Cargar estructura modelo" para iniciar con el formato IMRyD.</p>`;
+          return;
+        }
+        exBox.innerHTML = works.map(w => {
+          const yr = w.publication_year || "s.f.";
+          const cites = w.cited_by_count || 0;
+          const abs = reconstructOpenAlexAbstract(w.abstract_inverted_index).slice(0, 210);
+          const oaPdf = w.open_access?.oa_url || w.doi || "";
+          return `
+            <div class="p-2 bg-white border border-emerald-200 rounded-lg space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-semibold text-slate-900 leading-snug">${escapeHtml(w.title || "Artículo publicado")}</span>
+                <span class="text-[10px] text-emerald-700 shrink-0">${yr} · ${cites} citas</span>
+              </div>
+              ${abs ? `<p class="text-[10px] text-slate-600"><strong>Abstract ejemplo:</strong> ${escapeHtml(abs)}...</p>` : ""}
+              ${oaPdf ? `<a href="${oaPdf}" target="_blank" rel="noopener noreferrer" class="text-[10px] text-blue-700 hover:underline">Ver artículo publicado ↗</a>` : ""}
+            </div>`;
+        }).join("");
+      } catch (e) {
+        exBox.innerHTML = `<p class="text-slate-600">No fue posible cargar ejemplos en línea. Usa "Cargar estructura modelo".</p>`;
+      }
+    }
+
+    async function searchScientificJournals() {
+      if (!isNetworkAllowed()) return;
+      const topic = document.getElementById("journalTopicInput").value.trim();
+      if (!topic) { showToast("Escribe un tema o disciplina para buscar revistas"); return; }
+
+      const freeOnly = document.getElementById("chkJournalFreeOnly")?.checked;
+      const highImpact = document.getElementById("chkJournalHighImpact")?.checked;
+      const mxLatam = document.getElementById("chkJournalMxLatam")?.checked;
+
+      // Auto ES->EN technical query expansion when High Impact Q1-Q2 international mode is enabled
+      let effectiveQuery = topic;
+      if (highImpact) {
+        const esToEn = [
+          [/recuperaci[oó]n\s+mejorada|recuperaci[oó]n\s+secundaria/gi, "enhanced oil recovery petroleum"],
+          [/bater[ií]a\s+de\s+separaci[oó]n|separaci[oó]n\s+de\s+hidrocarburos/gi, "oil gas separation petroleum engineering"],
+          [/agua\s+de\s+producci[oó]n|tratamiento\s+de\s+agua/gi, "produced water treatment environmental engineering"],
+          [/hidrocarburos|petr[oó]leo/gi, "petroleum energy fuel"],
+          [/biolog[ií]a|biotecnolog[ií]a/gi, "biology biotechnology"],
+          [/mecatr[oó]nica|control\s+autom[aá]tico/gi, "mechatronics robotics control systems"],
+          [/ingenier[ií]a\s+qu[ií]mica/gi, "chemical engineering"],
+          [/ingenier[ií]a\s+industrial/gi, "industrial engineering manufacturing"],
+          [/alimentos/gi, "food science technology"],
+          [/educaci[oó]n/gi, "education learning"],
+          [/medicina|salud/gi, "medicine public health"],
+          [/derecho/gi, "law legal studies"]
+        ];
+        for (const [rx, en] of esToEn) {
+          if (rx.test(effectiveQuery)) { effectiveQuery = en; break; }
+        }
+      }
+      const statusEl = document.getElementById("journalSearchStatus");
+      const listEl = document.getElementById("journalResultsList");
+      statusEl.textContent = "Analizando revistas indexadas por tema (OpenAlex Works + Sources)...";
+      listEl.innerHTML = "";
+
+      let journals = [];
+      if (navigator.onLine) {
+        try {
+          const filters = ["type:journal"];
+          if (freeOnly) filters.push("is_oa:true,apc_usd:0");
+          if (highImpact) filters.push("summary_stats.2yr_mean_citedness:>2");
+          if (mxLatam) filters.push("country_code:MX|CO|BR|CL|AR|ES");
+
+          // Strategy 1: Direct journal title/topic search
+          const directUrl = `https://api.openalex.org/sources?search=${encodeURIComponent(effectiveQuery)}&filter=${filters.join(",")}&sort=summary_stats.2yr_mean_citedness:desc&per-page=8`;
+          const directRes = await fetch(directUrl).then(r => r.json());
+          journals = directRes.results || [];
+
+          // Strategy 2: If fewer than 4 results (e.g. specific thesis title), discover journals from published articles on that topic!
+          if (journals.length < 4) {
+            const worksUrl = `https://api.openalex.org/works?search=${encodeURIComponent(effectiveQuery)}&per-page=15`;
+            const worksRes = await fetch(worksUrl).then(r => r.json());
+            const sourceIds = [];
+            (worksRes.results || []).forEach(w => {
+              const sid = w.primary_location?.source?.id;
+              if (sid && !sourceIds.includes(sid)) sourceIds.push(sid.split("/").pop());
+            });
+            if (sourceIds.length > 0) {
+              const idFilter = `ids.openalex:${sourceIds.slice(0, 10).join("|")}`;
+              const extraFilters = [idFilter, ...filters].join(",");
+              const hydrated = await fetch(`https://api.openalex.org/sources?filter=${extraFilters}&sort=summary_stats.2yr_mean_citedness:desc&per-page=8`).then(r => r.json());
+              (hydrated.results || []).forEach(j => {
+                if (!journals.some(x => x.id === j.id)) journals.push(j);
+              });
+            }
+          }
+        } catch (err) {
+          journals = [];
+        }
+      }
+
+      // Offline / fallback curated catalog if offline or API returned empty
+      if (journals.length === 0) {
+        const qLow = topic.toLowerCase();
+        journals = OFFLINE_JOURNALS_CATALOG.filter(j => {
+          if (freeOnly && j.apc_usd !== 0) return false;
+          if (highImpact && (j.summary_stats?.["2yr_mean_citedness"] || 0) < 2.0) return false;
+          if (mxLatam && j.country_code !== "MX") return false;
+          return (j.display_name + " " + j.tags).toLowerCase().split(/\s+/).some(w => qLow.includes(w) || w.includes(qLow.split(/\s+/)[0]));
+        });
+        if (journals.length === 0) journals = OFFLINE_JOURNALS_CATALOG.slice(0, 5);
+        statusEl.textContent = `Mostrando ${journals.length} revistas de referencia (catálogo local curado):`;
+      } else {
+        statusEl.textContent = `${journals.length} revistas indexadas encontradas (ordenadas por impacto a 2 años):`;
+      }
+
+      listEl.innerHTML = journals.map((j, idx) => {
+        const c2 = Number((j.summary_stats && j.summary_stats["2yr_mean_citedness"]) || 0);
+        const h = Number((j.summary_stats && j.summary_stats.h_index) || 0);
+        const qObj = estimateQuartile(c2, h);
+        const issn = j.issn_l || (j.issn && j.issn[0]) || "N/D";
+        const apc = (j.apc_usd === 0) ? "Sin costo ($0 · Diamante)" : (j.apc_usd ? `APC ~$${j.apc_usd} USD` : (j.is_oa ? "Open Access (verificar APC)" : "Suscripción / Híbrida"));
+        const publisher = j.host_organization_name || "Editorial académica";
+        const sjrUrl = `https://www.scimagojr.com/journalsearch.php?q=${encodeURIComponent(j.display_name)}`;
+        const jcrUrl = `https://mjl.clarivate.com/search-results?issn=${encodeURIComponent(issn !== "N/D" ? issn : "")}`;
+        const miarUrl = issn !== "N/D" ? `https://miar.ub.edu/issn/${encodeURIComponent(issn)}` : "";
+        return `
+          <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded ${qObj.cls}">${qObj.q}</span>
+              <span class="text-[10px] text-slate-500">Impacto 2a: <strong>${c2.toFixed(2)}</strong> · h-index: ${h}</span>
+            </div>
+            <h4 class="text-xs font-bold text-slate-900 leading-snug">${escapeHtml(j.display_name)}</h4>
+            <p class="text-[11px] text-slate-600">${escapeHtml(publisher)} · ISSN: ${escapeHtml(issn)} · ${escapeHtml(apc)}</p>
+            <div class="flex flex-wrap items-center gap-2 pt-1 text-[10px]">
+              <button data-j-idx="${idx}" type="button" class="btn-pick-journal bg-slate-900 hover:bg-slate-800 text-white px-2.5 py-1 rounded-md font-medium">
+                Ver ejemplos y postular
+              </button>
+              <a href="${sjrUrl}" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline" title="Buscar en SCImago (solo revistas en Scopus)">SJR (Scopus) ↗</a>
+              <a href="${jcrUrl}" target="_blank" rel="noopener noreferrer" class="text-indigo-700 hover:underline" title="Buscar en Clarivate Web of Science / JCR">JCR ↗</a>
+              ${miarUrl ? `<a href="${miarUrl}" target="_blank" rel="noopener noreferrer" class="text-teal-700 hover:underline font-medium" title="Verifica Scopus, JCR, SciELO, Redalyc y Latindex en un solo lugar">MIAR ↗</a>` : ""}
+              ${j.homepage_url ? `<a href="${j.homepage_url}" target="_blank" rel="noopener noreferrer" class="text-emerald-700 hover:underline">Guía autores ↗</a>` : ""}
+            </div>
+          </div>`;
+      }).join("");
+
+      listEl.querySelectorAll(".btn-pick-journal").forEach(b => {
+        b.addEventListener("click", () => {
+          const j = journals[Number(b.dataset.jIdx)];
+          const c2 = Number((j.summary_stats && j.summary_stats["2yr_mean_citedness"]) || 0);
+          const h = Number((j.summary_stats && j.summary_stats.h_index) || 0);
+          const qObj = estimateQuartile(c2, h);
+          _selectedJournal = {
+            ...j,
+            name: j.display_name,
+            issn: j.issn_l || "N/D",
+            publisher: j.host_organization_name || "Editorial",
+            q: qObj.q,
+            c2: c2.toFixed(2),
+            isEngineering: /ieee|engineering|petroleum|energy|chemical|mecatr|comput|ingenier/i.test(j.display_name + " " + topic)
+          };
+          document.getElementById("targetJournalName").textContent = _selectedJournal.name;
+          document.getElementById("targetJournalQ").textContent = _selectedJournal.q;
+          document.getElementById("targetJournalReqs").textContent =
+            `Requisitos sugeridos: Artículo IMRyD · Abstract ≤ 250 pal. · Estilo ${_selectedJournal.isEngineering ? "IEEE" : "APA 7"} · ORCID · Declaración de conflicto de intereses y Cover Letter.`;
+          document.getElementById("selectedJournalPanel").classList.remove("hidden");
+          loadJournalExamples(j);
+          showToast(`Revista seleccionada: ${_selectedJournal.name}`);
+        });
+      });
+    }
+
+    document.getElementById("chkJournalHighImpact").addEventListener("change", e => {
+      if (e.target.checked) document.getElementById("chkJournalFreeOnly").checked = false;
+    });
+    document.getElementById("chkJournalFreeOnly").addEventListener("change", e => {
+      if (e.target.checked) document.getElementById("chkJournalHighImpact").checked = false;
+    });
+    document.getElementById("btnSearchJournals").addEventListener("click", searchScientificJournals);
+    document.getElementById("journalTopicInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") searchScientificJournals();
+    });
+    document.getElementById("btnUseProjectForJournal").addEventListener("click", () => {
+      const t = (state.meta && state.meta.title) ? state.meta.title : getCurrentCareer().name;
+      document.getElementById("journalTopicInput").value = t;
+      searchScientificJournals();
+    });
+
+    document.getElementById("btnAdaptToJournal").addEventListener("click", () => {
+      if (!_selectedJournal) return;
+      state.level = "imryd";
+      state.citationStyle = _selectedJournal.isEngineering ? "ieee" : "apa7";
+      if (document.getElementById("levelSelect")) document.getElementById("levelSelect").value = state.level;
+      if (document.getElementById("citationStyleSelect")) document.getElementById("citationStyleSelect").value = state.citationStyle;
+      state.activeSection = "resumen";
+      saveState();
+      renderSectionTabs();
+      renderActiveEditor();
+      showToast(`Editor adaptado a IMRyD (${state.citationStyle.toUpperCase()}) para ${_selectedJournal.name}`);
+    });
+
+    document.getElementById("btnLoadJournalBlueprint").addEventListener("click", () => {
+      if (!_selectedJournal) return;
+      state.level = "imryd";
+      state.citationStyle = _selectedJournal.isEngineering ? "ieee" : "apa7";
+      if (document.getElementById("levelSelect")) document.getElementById("levelSelect").value = state.level;
+      if (document.getElementById("citationStyleSelect")) document.getElementById("citationStyleSelect").value = state.citationStyle;
+      const proj = state.meta.title || "Título de tu artículo científico";
+      state.texts.resumen = `[Estructura modelo para ${_selectedJournal.name} · Máx. 250 palabras]\nContexto: En este estudio se aborda ${proj}.\nMétodo: Se aplicó una metodología experimental/analítica bajo normatividad vigente.\nResultados: Se obtuvo una mejora cuantificable de [valor %].\nConclusión: Los hallazgos demuestran viabilidad técnica.\nKeywords: palabra1; palabra2; palabra3; palabra4; palabra5.`;
+      state.texts.introduccion = `[1. Introducción - Modelo ${_selectedJournal.name}]\nPárrafo 1: Relevancia global del tema y cifras actuales.\nPárrafo 2: Revisión crítica del estado del arte (últimos 5 años con citas).\nPárrafo 3: Brecha de conocimiento no resuelta.\nPárrafo 4: Objetivo concreto y contribución original de este artículo.`;
+      state.texts.discusion = `[4. Discusión - Modelo ${_selectedJournal.name}]\n- Compara tus resultados cuantitativos contra al menos 3 estudios previos.\n- Explica las causas físicas/técnicas de las diferencias observadas.\n- Declara explícitamente las limitaciones del estudio.`;
+      state.activeSection = "resumen";
+      saveState();
+      renderSectionTabs();
+      renderActiveEditor();
+      showToast(`Estructura modelo IMRyD de ${_selectedJournal.name} cargada en el editor`);
+    });
+
+    document.getElementById("btnDownloadCoverLetter").addEventListener("click", () => {
+      if (!_selectedJournal) return;
+      const m = state.meta || {};
+      const letter = `Dear Editor-in-Chief of ${_selectedJournal.name},\n\n` +
+        `Please find enclosed our manuscript entitled "${m.title || "Untitled Research Manuscript"}" for consideration as an original research article in ${_selectedJournal.name} (ISSN: ${_selectedJournal.issn}).\n\n` +
+        `We confirm that this work is original, has not been published elsewhere, and is not currently under consideration by another journal. All authors have approved the manuscript and declare no conflict of interest.\n\n` +
+        `Sincerely,\n${m.student || "Corresponding Author"}\n${getCurrentCareer().name} · ${m.institution || "Institución Académica"} / Universidad\nDate: ${new Date().toISOString().slice(0, 10)}\n`;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([letter], { type: "text/plain" }));
+      a.download = `Cover_Letter_${_selectedJournal.name.replace(/[^a-zA-Z0-9]/g, "_").slice(0, 30)}.txt`;
+      a.click();
+      showToast("Carta de presentación (Cover Letter) descargada");
+    });
+
+
+    // Intellectual Property Security Suite: AES-256-GCM Vault, SHA-256 Seal, Confidential Mode, Wipe Shared PC
+    let confidentialMode = false;
+
+    function isNetworkAllowed() {
+      if (confidentialMode) {
+        showToast("🔒 Modo Confidencial (Cero Nube) activo: consulta externa bloqueada.");
+        return false;
+      }
+      return true;
+    }
+
+    function updateConfidentialUI() {
+      const btn = document.getElementById("btnToggleConfidential");
+      if (!btn) return;
+      if (confidentialMode) {
+        btn.textContent = "🔒 Cero Nube";
+        btn.className = "text-[11px] bg-amber-500 text-slate-950 font-semibold border border-amber-400 px-2 py-0.5 rounded-full whitespace-nowrap transition";
+      } else {
+        btn.textContent = "🔓 Red abierta";
+        btn.className = "text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600 px-2 py-0.5 rounded-full whitespace-nowrap transition";
+      }
+    }
+
+    document.getElementById("btnToggleConfidential").addEventListener("click", () => {
+      confidentialMode = !confidentialMode;
+      try { localStorage.setItem("vericiencia_confidential_mode", confidentialMode ? "1" : "0"); } catch (e) {}
+      updateConfidentialUI();
+      showToast(confidentialMode
+        ? "🔒 Modo Confidencial activado: cero tráfico externo (100% local)."
+        : "🔓 Modo Confidencial desactivado: búsquedas web habilitadas.");
+    });
+
+    async function computeSHA256Hex(message) {
+      if (!window.crypto || !window.crypto.subtle) return "SHA256-NO-DISPONIBLE-EN-CONTEXTO-NO-SEGURO";
+      const data = new TextEncoder().encode(message);
+      const hashBuf = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function deriveAesKey(password, saltBytes) {
+      const keyMaterial = await crypto.subtle.importKey(
+        "raw",
+        new TextEncoder().encode(password),
+        "PBKDF2",
+        false,
+        ["deriveKey"]
+      );
+      return await crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: saltBytes, iterations: 100000, hash: "SHA-256" },
+        keyMaterial,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["encrypt", "decrypt"]
+      );
+    }
+
+    function bytesToB64(bytes) {
+      let bin = "";
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      return btoa(bin);
+    }
+
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    document.getElementById("btnExportEncrypted").addEventListener("click", async () => {
+      const pwd = document.getElementById("vaultPasswordInput").value;
+      if (!pwd || pwd.length < 6) {
+        showToast("Ingresa una contraseña de al menos 6 caracteres para cifrar (.vcs.enc)");
+        return;
+      }
+      if (!window.crypto || !window.crypto.subtle) {
+        showToast("El cifrado AES-256 requiere abrir la app en HTTPS o localhost");
+        return;
+      }
+      try {
+        syncCurrentProjectToLibrary();
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const key = await deriveAesKey(pwd, salt);
+        const plainBytes = new TextEncoder().encode(JSON.stringify(state));
+        const cipherBuf = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, plainBytes);
+        const envelope = {
+          format: "VeriCiencia-Vault-v1",
+          cipher: "AES-256-GCM",
+          kdf: "PBKDF2-SHA256-100000",
+          salt: bytesToB64(salt),
+          iv: bytesToB64(iv),
+          payload: bytesToB64(new Uint8Array(cipherBuf))
+        };
+        const safeName = (state.projectName || "proyecto").replace(/[^a-zA-Z0-9áéíóúñ_-]/g, "_").slice(0, 40);
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(envelope)], { type: "application/octet-stream" }));
+        a.download = `${safeName}.vcs.enc`;
+        a.click();
+        document.getElementById("vaultPasswordInput").value = "";
+        showToast("🔒 Respaldo cifrado AES-256-GCM (.vcs.enc) descargado");
+      } catch (err) {
+        showToast("Error al cifrar el proyecto");
+      }
+    });
+
+    document.getElementById("importEncryptedInput").addEventListener("change", async e => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const pwd = document.getElementById("vaultPasswordInput").value;
+      if (!pwd) {
+        showToast("Escribe primero la contraseña del archivo en el campo de bóveda");
+        e.target.value = "";
+        return;
+      }
+      try {
+        const env = JSON.parse(await f.text());
+        if (env.format !== "VeriCiencia-Vault-v1") throw new Error("Formato inválido");
+        const salt = b64ToBytes(env.salt);
+        const iv = b64ToBytes(env.iv);
+        const cipherBytes = b64ToBytes(env.payload);
+        const key = await deriveAesKey(pwd, salt);
+        const plainBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, cipherBytes);
+        const parsed = JSON.parse(new TextDecoder().decode(plainBuf));
+        syncCurrentProjectToLibrary();
+        parsed.projectId = "proj_" + Date.now();
+        state = parsed;
+        currentProjectId = parsed.projectId;
+        syncCurrentProjectToLibrary();
+        document.getElementById("vaultPasswordInput").value = "";
+        switchToProject(currentProjectId);
+        showToast("🔓 Bóveda AES-256 descifrada y cargada con éxito");
+      } catch (err) {
+        showToast("✖ Contraseña incorrecta o archivo .vcs.enc dañado");
+      }
+      e.target.value = "";
+    });
+
+    // 2-step Wipe Shared PC (no browser confirm() popup)
+    document.getElementById("btnWipeSharedPC").addEventListener("click", () => {
+      document.getElementById("btnConfirmWipePC").classList.remove("hidden");
+      showToast("Pulsa 'Confirmar borrado total' si ya respaldaste tu archivo .vcs.enc");
+    });
+
+    document.getElementById("btnConfirmWipePC").addEventListener("click", () => {
+      try {
+        Object.keys(localStorage).forEach(k => {
+          if (k.startsWith("vericiencia_")) localStorage.removeItem(k);
+        });
+      } catch (e) {}
+      projectsIndex = [];
+      state = createEmptyProjectState("Proyecto sin título");
+      currentProjectId = state.projectId;
+      document.getElementById("btnConfirmWipePC").classList.add("hidden");
+      document.getElementById("projectsModal").classList.add("hidden");
+      document.getElementById("projectsModal").classList.remove("flex");
+      renderCareers();
+      renderSectionTabs();
+      renderActiveEditor();
+      renderRefRepoBadges();
+      updateAuthorshipUI();
+      updateLiveTelemetry();
+      showToast("🧹 PC compartida limpiada: cero rastros locales de tus proyectos");
+    });
+
+
+    // 1. Pasted Bibliography DOI Auditor (Crossref verification)
+    document.getElementById("btnVerifyPastedBib").addEventListener("click", async () => {
+      if (!isNetworkAllowed()) return;
+      const raw = document.getElementById("pastedBibInput").value.trim();
+      const out = document.getElementById("pastedBibResults");
+      if (!raw) { showToast("Pega al menos una referencia o DOI para verificar"); return; }
+
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const doiRx = /10\.\d{4,9}\/[-._;()/:A-Za-z0-9]+/i;
+      out.innerHTML = `<p class="text-slate-500">Verificando ${lines.length} referencia(s) en Crossref...</p>`;
+
+      const cards = [];
+      for (const line of lines.slice(0, 12)) {
+        const match = line.match(doiRx);
+        if (!match) {
+          cards.push(`<div class="p-2 rounded-lg bg-amber-50 border border-amber-200"><strong>⚠ Sin DOI detectado:</strong> "${line.slice(0, 95)}..." — Agrega su DOI para validar autenticidad.</div>`);
+          continue;
+        }
+        const doi = match[0].replace(/[.,;)]+$/, "");
+        try {
+          const resp = await fetch(`https://api.crossref.org/works/${encodeURIComponent(doi)}`);
+          if (resp.ok) {
+            const json = await resp.json();
+            const msg = json.message || {};
+            const title = (msg.title && msg.title[0]) || "Título verificado";
+            const yr = msg.published?.["date-parts"]?.[0]?.[0] || "s.f.";
+            const firstAuth = msg.author?.[0]?.family || "Autor";
+            cards.push(`<div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200"><strong>✔ DOI Real (${yr} · ${firstAuth}):</strong> ${title} <a href="https://doi.org/${doi}" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline">Abrir ↗</a></div>`);
+          } else {
+            cards.push(`<div class="p-2 rounded-lg bg-rose-50 border border-rose-200"><strong>✖ DOI Inexistente o Alucinado:</strong> <code>${doi}</code> no existe en Crossref. Revisa esta cita antes de entregar.</div>`);
+          }
+        } catch (err) {
+          cards.push(`<div class="p-2 rounded-lg bg-slate-100 border border-slate-200">Error de red al consultar ${doi}.</div>`);
+        }
+      }
+      out.innerHTML = cards.join("");
+      showToast("Auditoría de DOIs completada");
+    });
+
+    // 2. Clean Printable PDF View Export (opens print-ready HTML or triggers browser PDF print)
+    document.getElementById("btnExportPDF").addEventListener("click", () => {
+      const c = getCurrentCareer();
+      const m = state.meta || {};
+      const secs = getActiveSections();
+      const refsHtml = (state.references || []).map((r, i) => `<p style="margin-left:1.2cm;text-indent:-1.2cm;font-size:11pt;">${formatRefByStyle(r, i)}</p>`).join("");
+      const bodyHtml = secs.filter(s => !["portada", "bibliografia", "indice_ilustraciones"].includes(s.id)).map(s => {
+        const txt = (state.texts[s.id] || "[Pendiente de redactar]").replace(/\n/g, "<br>");
+        const imgs = (state.images || []).filter(i => i.sectionId === s.id).map(i =>
+          `<figure style="text-align:center;margin:16px 0;"><img src="${i.dataUrl}" style="max-width:85%;max-height:360px;object-fit:contain;" /><figcaption style="font-size:10pt;font-weight:bold;margin-top:6px;">${i.label}</figcaption><div style="font-size:9pt;color:#475569;">Fuente: ${i.source}</div></figure>`
+        ).join("");
+        return `<section style="page-break-before:always;"><h2 style="font-size:14pt;border-bottom:1px solid #cbd5e1;padding-bottom:4px;">${s.title}</h2><p style="text-align:justify;line-height:1.55;font-size:11.5pt;">${txt}</p>${imgs}</section>`;
+      }).join("");
+
+      const printDoc = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>${m.title || "Manuscrito VeriCiencia Studio"}</title>
+        <style>@page{size:letter;margin:2.5cm;} body{font-family:Arial,sans-serif;color:#0f172a;margin:0;padding:24px;} .no-print{background:#0f172a;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-radius:8px;margin-bottom:24px;} @media print{.no-print{display:none!important;} body{padding:0;}}</style>
+        </head><body>
+        <div class="no-print"><span>Vista de Impresión / Guardar como PDF (VeriCiencia Studio)</span><button onclick="window.print()" style="background:#10b981;color:#fff;border:none;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:bold;">Imprimir / Guardar PDF</button></div>
+        <div style="text-align:center;padding-top:60px;">
+          <h3 style="margin:0;">${(m.institution || "INSTITUCIÓN ACADÉMICA / UNIVERSIDAD").toUpperCase()}</h3>
+          <h4 style="margin:8px 0 36px 0;color:#334155;">${c.division.toUpperCase()}</h4>
+          <h1 style="font-size:18pt;margin:24px 0;">${(m.title || "TÍTULO DEL PROYECTO").toUpperCase()}</h1>
+          <p style="margin-top:32px;">Presenta:<br><strong>${m.student || "Autor(a)"}</strong></p>
+          <p style="margin-top:24px;">Asesores:<br>${m.advisor1 || ""} ${m.advisor2 ? "<br>" + m.advisor2 : ""}</p>
+          <p style="margin-top:60px;font-size:10pt;">${m.date || "2026"}</p>
+        </div>
+        ${bodyHtml}
+        <section style="page-break-before:always;"><h2 style="font-size:14pt;">Bibliografía (${(state.citationStyle||"apa7").toUpperCase()})</h2>${refsHtml || "<p>Sin referencias registradas.</p>"}</section>
+        </body></html>`;
+
+      const w = window.open("", "_blank");
+      if (w) {
+        w.document.open();
+        w.document.write(printDoc);
+        w.document.close();
+        showToast("Vista lista para Imprimir / Guardar PDF abierta");
+      } else {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([printDoc], { type: "text/html" }));
+        a.download = `Imprimir_PDF_${c.id}.html`;
+        a.click();
+        showToast("Archivo imprimible descargado (ábrelo y pulsa Ctrl+P para guardar PDF)");
+      }
+    });
+
+    // 3. Live Methodological Consistency Matrix & Thesis Defense Simulator (Sinodal / Reviewer #2)
+    function renderConsistencyMatrix() {
+      const c = getCurrentCareer();
+      const rows = [
+        { axis: "Problema / Pregunta", txt: state.texts.planteamiento || state.texts.introduccion || "", check: t => t.length > 25 && t.includes("?") },
+        { axis: "Hipótesis (si aplica)", txt: state.texts.hipotesis || "", check: t => t.length > 20 || state.level === "residencia" },
+        { axis: "Objetivos", txt: state.texts.objetivos || "", check: t => /\b(analizar|diseñar|evaluar|optimizar|determinar|comparar|diagnosticar|implementar|desarrollar|calcular|medir|identificar)\b/i.test(t) },
+        { axis: "Marco y Normas", txt: state.texts.marco || "", check: t => t.length > 25 && (state.references.length > 0 || /NOM-|API|ISO|ASTM|CPEUM/i.test(t)) },
+        { axis: "Metodología", txt: state.texts.metodologia || "", check: t => t.length > 25 },
+        { axis: "Resultados y Conclusiones", txt: (state.texts.resultados || "") + " " + (state.texts.conclusiones || ""), check: t => t.trim().length > 25 }
+      ];
+      let passed = 0;
+      const body = document.getElementById("matrixTableBody");
+      body.innerHTML = rows.map(r => {
+        const ok = r.check(r.txt);
+        if (ok) passed++;
+        const preview = r.txt.trim() ? r.txt.trim().slice(0, 140) + (r.txt.trim().length > 140 ? "..." : "") : '<span class="text-slate-400 italic">Sin redactar aún</span>';
+        return `<tr>
+          <td class="p-2 font-semibold text-slate-800">${r.axis}</td>
+          <td class="p-2 text-slate-600">${preview}</td>
+          <td class="p-2 font-semibold ${ok ? "text-emerald-700" : "text-amber-700"}">${ok ? "✔ Coherente" : "⚠ Pendiente"}</td>
+        </tr>`;
+      }).join("");
+      const pct = Math.round((passed / rows.length) * 100);
+      const badge = document.getElementById("matrixScoreBadge");
+      badge.textContent = `Consistencia: ${pct}% (${passed}/${rows.length})`;
+      badge.className = `text-[11px] font-semibold px-2 py-0.5 rounded-full ${pct >= 80 ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}`;
+    }
+
+    async function generateDefenseQuestions() {
+      const box = document.getElementById("defenseQuestionsList");
+      const c = getCurrentCareer();
+      const title = state.meta.title || "tu proyecto de investigación";
+      const norm = (c.norms && c.norms[0]) ? c.norms[0] : "la norma aplicable";
+      const apiKey = document.getElementById("geminiApiKeyInput")?.value.trim();
+
+      if (apiKey && !confidentialMode) {
+        box.innerHTML = `<p class="text-fuchsia-700">El Sinodal / Revisor #2 está analizando tu manuscrito...</p>`;
+        try {
+          const summary = `Título: ${title}. Carrera: ${c.name}. Planteamiento: ${(state.texts.planteamiento||"").slice(0,300)}. Objetivos: ${(state.texts.objetivos||"").slice(0,300)}. Metodología: ${(state.texts.metodologia||"").slice(0,300)}.`;
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ contents: [{ parts: [{ text: `Actúa como un jurado riguroso (Revisor #2) de ${c.name}. Con base en este borrador: ${summary}. Formula exactamente 5 preguntas críticas numeradas de defensa de tesis con un breve consejo de cómo defender cada una.` }] }] })
+          }).then(r => r.json());
+          const reply = res.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (reply) {
+            box.innerHTML = `<div class="p-3 bg-fuchsia-50 border border-fuchsia-200 rounded-xl whitespace-pre-line text-slate-800">${reply}</div>`;
+            return;
+          }
+        } catch (e) {}
+      }
+
+      const localQs = [
+        { q: `1. Delimitación y alcance: ¿Por qué elegiste específicamente "${title}" y qué variables dejaste fuera de tu estudio?`, tip: "Defiende con tu apartado 1.4 (Alcances y Limitaciones) citando restricciones reales de tiempo, equipo o acceso." },
+        { q: `2. Rigor normativo (${norm}): ¿Qué parámetro exacto de ${norm} valida tus mediciones o diseño y cuál es su margen de tolerancia?`, tip: "Cita el numeral exacto de la norma y demuestra que tus resultados caen dentro del límite permisible." },
+        { q: `3. Reproducibilidad metodológica: Si otro investigador repite tu procedimiento del Capítulo III, ¿qué incertidumbre o error experimental esperaría?`, tip: "Detalla calibración de instrumentos, tamaño de muestra y criterios estadísticos usados." },
+        { q: `4. Pertinencia de fuentes (${state.references.length} citas registradas): ¿Cuál es la brecha que tu trabajo resuelve frente a los artículos más recientes de los últimos 5 años?`, tip: "Contrasta tu contribución original contra al menos dos estudios recientes con DOI verificado." },
+        { q: `5. Viabilidad e impacto: ¿Cuál es el costo-beneficio o impacto práctico real de implementar tus resultados en ${state.meta.company || "el sector objetivo"}?`, tip: "Prepara una cifra concreta de ahorro, eficiencia, seguridad o reducción de riesgo." }
+      ];
+      box.innerHTML = localQs.map(item => `
+        <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl space-y-1">
+          <p class="font-semibold text-slate-900">${item.q}</p>
+          <p class="text-[11px] text-fuchsia-800"><strong>Cómo defenderla:</strong> ${item.tip}</p>
+        </div>`).join("");
+    }
+
+    document.getElementById("btnOpenMatrixDefense").addEventListener("click", () => {
+      renderConsistencyMatrix();
+      generateDefenseQuestions();
+      document.getElementById("matrixDefenseModal").classList.remove("hidden");
+      document.getElementById("matrixDefenseModal").classList.add("flex");
+    });
+    document.getElementById("btnCloseMatrixDefense").addEventListener("click", () => {
+      document.getElementById("matrixDefenseModal").classList.add("hidden");
+      document.getElementById("matrixDefenseModal").classList.remove("flex");
+    });
+    document.getElementById("btnRegenDefense").addEventListener("click", generateDefenseQuestions);
+
+
+    // ☁️ OneDrive / Synced Folder Connector (File System Access API + Fallback + Cloud Link + MS Graph OAuth)
+    let _linkedDirHandle = null;
+
+    document.getElementById("btnLinkOneDriveFolder").addEventListener("click", async () => {
+      if (typeof window.showDirectoryPicker === "function") {
+        try {
+          _linkedDirHandle = await window.showDirectoryPicker({ mode: "readwrite" });
+          document.getElementById("oneDriveFolderStatus").textContent = `Carpeta vinculada: ${_linkedDirHandle.name}`;
+          document.getElementById("btnSaveToOneDriveFolder").classList.remove("hidden");
+
+          let importedCount = 0;
+          for await (const entry of _linkedDirHandle.values()) {
+            if (entry.kind === "file") {
+              const lower = entry.name.toLowerCase();
+              if (lower.endsWith(".docx") || lower.endsWith(".pptx") || lower.endsWith(".txt") || lower.endsWith(".md")) {
+                const file = await entry.getFile();
+                const text = (await extractReferenceText(file)).trim();
+                if (text) {
+                  if (!state.localRepo) state.localRepo = [];
+                  if (!state.localRepo.some(d => d.name === file.name)) {
+                    state.localRepo.push({ name: file.name, text });
+                    importedCount++;
+                  }
+                }
+              }
+            }
+          }
+          saveState();
+          renderRefRepoBadges();
+          updateLiveTelemetry();
+          showToast(`☁️ Carpeta "${_linkedDirHandle.name}" vinculada (${importedCount} archivo(s) nuevos en repositorio)`);
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      // Fallback for mobile / Firefox / restricted contexts
+      document.getElementById("oneDriveFallbackDirInput").click();
+    });
+
+    document.getElementById("oneDriveFallbackDirInput").addEventListener("change", async e => {
+      const files = Array.from(e.target.files || []).filter(f => /\.(docx|pptx|txt|md)$/i.test(f.name));
+      if (files.length === 0) { showToast("No se hallaron archivos .docx, .pptx o .txt en esa carpeta"); return; }
+      await handleReferenceFiles(files);
+      document.getElementById("oneDriveFolderStatus").textContent = `${files.length} archivo(s) importados de carpeta`;
+      e.target.value = "";
+    });
+
+    document.getElementById("btnSaveToOneDriveFolder").addEventListener("click", async () => {
+      if (!_linkedDirHandle) { showToast("Vincula primero tu carpeta de OneDrive"); return; }
+      try {
+        syncCurrentProjectToLibrary();
+        const safeName = (state.projectName || "proyecto").replace(/[^a-zA-Z0-9áéíóúñ_-]/g, "_").slice(0, 40);
+        const pwd = document.getElementById("vaultPasswordInput").value;
+        let fileName = `${safeName}.vcs.json`;
+        let contentStr = JSON.stringify(state, null, 2);
+
+        if (pwd && pwd.length >= 6 && window.crypto && window.crypto.subtle) {
+          const salt = crypto.getRandomValues(new Uint8Array(16));
+          const iv = crypto.getRandomValues(new Uint8Array(12));
+          const key = await deriveAesKey(pwd, salt);
+          const cipherBuf = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(JSON.stringify(state)));
+          fileName = `${safeName}.vcs.enc`;
+          contentStr = JSON.stringify({
+            format: "VeriCiencia-Vault-v1", cipher: "AES-256-GCM", kdf: "PBKDF2-SHA256-100000",
+            salt: bytesToB64(salt), iv: bytesToB64(iv), payload: bytesToB64(new Uint8Array(cipherBuf))
+          });
+        }
+
+        const fh = await _linkedDirHandle.getFileHandle(fileName, { create: true });
+        const writable = await fh.createWritable();
+        await writable.write(contentStr);
+        await writable.close();
+        showToast(`☁️ Guardado "${fileName}" en carpeta OneDrive (sincronización automática)`);
+      } catch (err) {
+        showToast("No se pudo escribir en la carpeta vinculada");
+      }
+    });
+
+    document.getElementById("btnFetchCloudLink").addEventListener("click", async () => {
+      if (!isNetworkAllowed()) return;
+      const url = document.getElementById("cloudRepoLinkInput").value.trim();
+      if (!url.startsWith("https://")) { showToast("Ingresa una liga HTTPS válida"); return; }
+      if (/1drv\.ms|onedrive\.live\.com|sharepoint\.com/i.test(url)) {
+        showToast("Microsoft bloquea descargas directas de ligas OneDrive por CORS. Usa 'Vincular carpeta OneDrive' o 'Conectar Microsoft'.");
+        return;
+      }
+      try {
+        const text = await fetch(url).then(r => { if (!r.ok) throw new Error("HTTP"); return r.text(); });
+        let handled = false;
+        try {
+          const obj = JSON.parse(text);
+          if (obj.format === "VeriCiencia-Vault-v1") {
+            const pwd = document.getElementById("vaultPasswordInput").value;
+            if (!pwd) { showToast("Este enlace es una bóveda .vcs.enc: escribe su contraseña arriba y reintenta"); return; }
+            const key = await deriveAesKey(pwd, b64ToBytes(obj.salt));
+            const plainBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64ToBytes(obj.iv) }, key, b64ToBytes(obj.payload));
+            const parsed = JSON.parse(new TextDecoder().decode(plainBuf));
+            syncCurrentProjectToLibrary();
+            parsed.projectId = "proj_" + Date.now();
+            state = parsed;
+            currentProjectId = parsed.projectId;
+            syncCurrentProjectToLibrary();
+            switchToProject(currentProjectId);
+            showToast("🔓 Proyecto cifrado cargado desde liga remota");
+            handled = true;
+          } else if (obj.texts || obj.meta) {
+            syncCurrentProjectToLibrary();
+            obj.projectId = "proj_" + Date.now();
+            state = obj;
+            currentProjectId = obj.projectId;
+            syncCurrentProjectToLibrary();
+            switchToProject(currentProjectId);
+            showToast("☁️ Proyecto cargado desde liga remota");
+            handled = true;
+          }
+        } catch (e) {}
+
+        if (!handled && text.trim().length > 20) {
+          if (!state.localRepo) state.localRepo = [];
+          state.localRepo.push({ name: "Liga remota (" + url.split("/").pop().slice(0, 24) + ")", text: text.trim() });
+          saveState();
+          renderRefRepoBadges();
+          updateLiveTelemetry();
+          showToast("☁️ Documento remoto integrado al repositorio local");
+        }
+      } catch (err) {
+        showToast("No se pudo leer la liga remota (verifica permisos públicos / CORS)");
+      }
+    });
+
+    document.getElementById("btnToggleMsGraph").addEventListener("click", () => {
+      const box = document.getElementById("msGraphConfigBox");
+      box.classList.toggle("hidden");
+      try {
+        const saved = localStorage.getItem("vericiencia_msgraph_client_id");
+        if (saved) document.getElementById("msGraphClientIdInput").value = saved;
+      } catch (e) {}
+    });
+
+    document.getElementById("btnLaunchMsGraphOAuth").addEventListener("click", () => {
+      if (!isNetworkAllowed()) return;
+      const cid = document.getElementById("msGraphClientIdInput").value.trim();
+      if (!cid || cid.length < 10) {
+        showToast("Ingresa un Application (Client) ID válido de Azure Entra ID");
+        return;
+      }
+      try { localStorage.setItem("vericiencia_msgraph_client_id", cid); } catch (e) {}
+      const redirectUri = location.origin + location.pathname;
+      const authUrl = `https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id=${encodeURIComponent(cid)}&response_type=token&redirect_uri=${encodeURIComponent(redirectUri)}&scope=${encodeURIComponent("Files.ReadWrite.AppFolder User.Read")}`;
+      window.open(authUrl, "_blank", "noopener");
+      showToast("Ventana oficial de Microsoft OAuth abierta (autoriza tu carpeta Apps/VeriCienciaStudio)");
+    });
+
     // Init
     loadState();
+    initProjectsLibrary();
     renderCareers();
     renderSectionTabs();
     renderActiveEditor();
-    renderITSLVChecklist();
+    renderAcademicChecklist();
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
