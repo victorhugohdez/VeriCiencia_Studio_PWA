@@ -1,0 +1,519 @@
+{
+  "schema_version": "1.0.0",
+  "rules_version": "2026.12.01",
+  "institution": "Instituto Tecnológico Superior de Villa La Venta (ITSLV)",
+  "careers": [
+    {
+      "id": "industrias_alimentarias",
+      "name": "Ing. en Industrias Alimentarias",
+      "division": "División de Ingeniería en Industrias Alimentarias",
+      "degree": "Ingeniero(a) en Industrias Alimentarias",
+      "norms": [
+        "NOM-251-SSA1-2009",
+        "HACCP",
+        "ISO 22000",
+        "NMX-F"
+      ],
+      "annexes": "Diagrama de flujo de proceso, análisis fisicoquímico y microbiológico",
+      "delimiters": [
+        "Producto o materia prima",
+        "Variable de inocuidad o calidad",
+        "Empresa o planta procesadora"
+      ]
+    },
+    {
+      "id": "gestion_empresarial",
+      "name": "Ing. en Gestión Empresarial",
+      "division": "División de Ingeniería en Gestión Empresarial",
+      "degree": "Ingeniero(a) en Gestión Empresarial",
+      "norms": [
+        "ISO 9001:2015",
+        "NIF",
+        "Ley Federal del Trabajo",
+        "LISR Art. 40"
+      ],
+      "annexes": "Diagnóstico FODA/PESTEL, presupuestos y análisis financiero",
+      "delimiters": [
+        "Área de la empresa o PyME",
+        "Indicador clave (KPI)",
+        "Periodo de evaluación"
+      ]
+    },
+    {
+      "id": "sistemas_computacionales",
+      "name": "Ing. en Sistemas Computacionales",
+      "division": "División de Ingeniería en Sistemas Computacionales",
+      "degree": "Ingeniero(a) en Sistemas Computacionales",
+      "norms": [
+        "ISO/IEC 25010",
+        "OWASP",
+        "LFDA Cap. IV"
+      ],
+      "annexes": "Técnica PERT, modelo COCOMO II y diagramas UML",
+      "delimiters": [
+        "Sistema o arquitectura de software",
+        "Usuario o proceso objetivo",
+        "Métrica de desempeño o seguridad"
+      ]
+    },
+    {
+      "id": "mecatronica",
+      "name": "Ing. Mecatrónica",
+      "division": "División de Ingeniería Mecatrónica",
+      "degree": "Ingeniero(a) Mecatrónico(a)",
+      "norms": [
+        "IEC 61131",
+        "NOM-001-SEDE",
+        "ISO 10218"
+      ],
+      "annexes": "Esquema eléctrico/neumático, lógica PLC y pruebas de control",
+      "delimiters": [
+        "Prototipo o sistema automatizado",
+        "Sensores y actuadores",
+        "Variable controlada"
+      ]
+    },
+    {
+      "id": "ambiental",
+      "name": "Ing. Ambiental",
+      "division": "División de Ingeniería Ambiental",
+      "degree": "Ingeniero(a) Ambiental",
+      "norms": [
+        "NOM-001-SEMARNAT-2021",
+        "NOM-002-SEMARNAT",
+        "LGEEPA",
+        "ISO 14001"
+      ],
+      "annexes": "Cadena de custodia, muestreo y matriz de impacto ambiental",
+      "delimiters": [
+        "Matriz ambiental (agua, suelo o aire)",
+        "Contaminante o residuo",
+        "Límite máximo permisible"
+      ]
+    },
+    {
+      "id": "industrial",
+      "name": "Ing. Industrial",
+      "division": "División de Ingeniería Industrial",
+      "degree": "Ingeniero(a) Industrial",
+      "norms": [
+        "NOM-035-STPS",
+        "NOM-036-1-STPS",
+        "ISO 9001",
+        "ISO 45001"
+      ],
+      "annexes": "Estudio de tiempos y movimientos, diagrama VSM / Ishikawa",
+      "delimiters": [
+        "Línea o estación de trabajo",
+        "Desperdicio o riesgo ergonómico",
+        "Meta de productividad"
+      ]
+    },
+    {
+      "id": "petrolera",
+      "name": "Ing. Petrolera",
+      "division": "División de Ingeniería Petrolera",
+      "degree": "Ingeniero(a) Petrolero(a)",
+      "norms": [
+        "API RP",
+        "ASME Sec. VIII",
+        "NOM-ASEA",
+        "Lineamientos PEMEX"
+      ],
+      "annexes": "Datos de pozo/batería, balance de materia o simulación de flujo",
+      "delimiters": [
+        "Etapa (perforación, producción o separación)",
+        "Campo o instalación",
+        "Variable operativa (presión, gasto, corte de agua)"
+      ]
+    },
+    {
+      "id": "quimica",
+      "name": "Ing. Química",
+      "division": "División de Ingeniería Química",
+      "degree": "Ingeniero(a) Químico(a)",
+      "norms": [
+        "ASTM",
+        "ASME",
+        "NOM-005-STPS",
+        "ISO 9001"
+      ],
+      "annexes": "Balances de masa y energía, hojas de datos de seguridad (HDS)",
+      "delimiters": [
+        "Operación unitaria o reacción",
+        "Condiciones de proceso (T, P, pH)",
+        "Rendimiento o pureza esperada"
+      ]
+    }
+  ],
+  "api_mpms_catalog": [
+    {
+      "code": "API MPMS 1",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 1 – Vocabulario."
+    },
+    {
+      "code": "API MPMS 2",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 2 – Calibración de Tanques."
+    },
+    {
+      "code": "API MPMS 2.2b",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 2 – Calibración de Tanques. Sección 2b - Calibración de Tanques Cilíndricos Verticales Utilizando el Método de Línea Óptica de Referencia."
+    },
+    {
+      "code": "API MPMS 2.7",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 2 – Calibración de Tanques. Sección 7 - Calibración de Tanques de Barcazas (Gabarras)."
+    },
+    {
+      "code": "API MPMS 2.8A",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 2 – Calibración de Tanques. Sección 8A - Calibración de Tanques en Buques y Barcazas de Alta Mar."
+    },
+    {
+      "code": "API MPMS 3",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 3 – Medición de Tanques."
+    },
+    {
+      "code": "API MPMS 3.1B",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 3 – Medición de Tanques. Sección .1B - Practica Estándar para Medición automática de nivel de hidrocarburos líquidos en Tanques Estacionarios."
+    },
+    {
+      "code": "API MPMS 4",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 4 – Sistema de Probadores."
+    },
+    {
+      "code": "API MPMS 4.1",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 4 – Sistema de Probadores. Sección 1 - Introducción."
+    },
+    {
+      "code": "API MPMS 4.2",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 4 – Sistema de Probadores. Sección 2 - Probadores de Tubería Convencional."
+    },
+    {
+      "code": "API MPMS 4.3",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 4 – Sistema de Probadores. Sección 3 - Probadores de Volumen Pequeño."
+    },
+    {
+      "code": "API MPMS 4.4",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 4 – Sistema de Probadores. Sección 4 - Probadores de Tanque."
+    },
+    {
+      "code": "API MPMS 4.5",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 4 – Sistema de Probadores. Sección 5 - Probadores de Medidor Maestro."
+    },
+    {
+      "code": "API MPMS 4.6",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 4 – Sistema de Probadores. Sección 6 - Interpolación de Pulsos."
+    },
+    {
+      "code": "API MPMS 4.7",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 4 – Sistema de Probadores. Sección 7 - Medidas de Pruebas Estándares de Campo."
+    },
+    {
+      "code": "API MPMS 5",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 5 – Medición."
+    },
+    {
+      "code": "API MPMS 5.1",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 5 – Medición. Sección 1 – Consideraciones Generales para Medición por Medio de Medidores."
+    },
+    {
+      "code": "API MPMS 5.2",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 5 – Medición. Sección 2 – Medición de Hidrocarburos Líquidos por Medio de Medidores.de Desplazamiento."
+    },
+    {
+      "code": "API MPMS 5.3",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 5 – Medición. Sección 3 – Medición de Hidrocarburos Líquidos por Medio de Medidores.de Turbina."
+    },
+    {
+      "code": "API MPMS 5.4",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 5 – Medición. Sección 4 – Accesorios para Medidores de Liquido."
+    },
+    {
+      "code": "API MPMS 5.5",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 5 – Medición. Sección 5 – Fidelidad y Seguridad de los Sistemas de Transmisión .de Datos de Pulsos de Medición de Flujo."
+    },
+    {
+      "code": "API MPMS 6",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 6 – Ensamblajes de Medidores."
+    },
+    {
+      "code": "API MPMS 6.1",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 6 – Ensamblajes de Medidores. Sección 1 – Sistemas Automáticos de Transferencia de Custodia de Arrendamiento (LACT)."
+    },
+    {
+      "code": "API MPMS 6.2",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 6 – Ensamblajes de Medidores. Sección 2 – Sistemas de Medición de Racks de Cargas y Pipas."
+    },
+    {
+      "code": "API MPMS 6.3",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 6 – Ensamblajes de Medidores. Sección 3 – Sistemas de Medición de Estaciones de Servicio."
+    },
+    {
+      "code": "API MPMS 6.4",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 6 – Ensamblajes de Medidores. Sección 4 – Sistemas de Medición para Instalaciones de Combustible de Aviación."
+    },
+    {
+      "code": "API MPMS 6.5",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 6 – Ensamblajes de Medidores. Sección 5 – Sistemas de Medición para Carga y Descarga de Transportadores Marinos a Granel."
+    },
+    {
+      "code": "API MPMS 6.6",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 6 – Ensamblajes de Medidores. Sección 6 – Sistemas de Medición de Oleoductos."
+    },
+    {
+      "code": "API MPMS 6.7",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 6 – Ensamblajes de Medidores. Sección 7 – Medición de Hidrocarburos Viscosos."
+    },
+    {
+      "code": "API MPMS 7",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 7 – Determinación de Temperatura."
+    },
+    {
+      "code": "API MPMS 7.1",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 7 – Determinación de Temperatura. Sección 1 – Determinación de Temperatura Estática Utilizando Termómetros de Mercurio en Vidrio en Tanques."
+    },
+    {
+      "code": "API MPMS 7.2",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 7 – Determinación de Temperatura. Sección 2 – Determinación de Temperatura Dinámica."
+    },
+    {
+      "code": "API MPMS 7.3",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 7 – Determinación de Temperatura. Sección 3 – Determinación de Temperatura Estática Utilizando Termómetros Electrónicos Portátiles."
+    },
+    {
+      "code": "API MPMS 7.4",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 7 – Determinación de Temperatura. Sección 4 – Determinación de Temperatura Estática Utilizando Termómetros Fijos Automáticos de Tanque."
+    },
+    {
+      "code": "API MPMS 8",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 8 – Muestreo."
+    },
+    {
+      "code": "API MPMS 8.1",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 8 – Muestreo. Sección 1 – Extracción Manual de Muestras de Petróleo y Productos Derivados del Petróleo."
+    },
+    {
+      "code": "API MPMS 8.2",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 8 – Muestreo. Sección 2 – Extracción Automática de Muestras de Petróleo y Productos Derivados del Petróleo."
+    },
+    {
+      "code": "API MPMS 9",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 9 – Determinación de Densidad."
+    },
+    {
+      "code": "API MPMS 9.1",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 9 – Determinación de Densidad. Sección 1 – Método de Prueba del Hidrómetro para Densidad, Densidad Relativa (Gravedad Especifica) o Gravedad API del Petróleo Crudo y Productos Líquidos Derivados del Petróleo."
+    },
+    {
+      "code": "API MPMS 9.2",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 9 – Determinación de Densidad. Sección 2 – Método de Prueba del Hidrómetro de Presión para Densidad o Densidad Relativa."
+    },
+    {
+      "code": "API MPMS 9.3",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 9 – Determinación de Densidad. Sección 3 – Método de Prueba del Termo hidrómetro de Presión para Densidad y Gravedad API del Petróleo Crudo y Productos Líquidos Derivados del Petróleo."
+    },
+    {
+      "code": "API MPMS 10",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 10 – Agua y Sedimento."
+    },
+    {
+      "code": "API MPMS 10.1",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 10 – Agua y Sedimento. Sección 1 – Determinación de Sedimento en Petróleo Crudo y Combustóleo por el Método de Extracción."
+    },
+    {
+      "code": "API MPMS 10.2",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 10 – Agua y Sedimento. Sección 2 – Determinación de Agua en Petróleo Crudo por Destilación."
+    },
+    {
+      "code": "API MPMS 10.3",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 10 – Agua y Sedimento. Sección 3 – Determinación de Agua y Sedimento en Petróleo Crudo por el Método de Centrifugado.(Procedimiento de Laboratorio)."
+    },
+    {
+      "code": "API MPMS 10.4",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 10 – Agua y Sedimento. Sección 4 – Determinación de Agua y Sedimento en Petróleo Crudo por el Método de Centrifugado.(Procedimiento de Campo)."
+    },
+    {
+      "code": "API MPMS 10.5",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 10 – Agua y Sedimento. Sección 5 – Determinación de Agua en Productos Derivados del Petróleo y Materiales Bituminosos por Destilación."
+    },
+    {
+      "code": "API MPMS 10.6",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 10 – Agua y Sedimento. Sección 6 – Determinación de Agua y Sedimento en Combustóleos por el Método de Centrifugado (Método de Laboratorio)."
+    },
+    {
+      "code": "API MPMS 10.7",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 10 – Agua y Sedimento. Sección 7 – Método Estándar para Agua en Petróleo Crudo por Titulación Karl Fisher (Volumétrico)."
+    },
+    {
+      "code": "API MPMS 10.8",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 10 – Agua y Sedimento. Sección 8 – Método Estándar para Sedimento en Petróleo Crudo por Filtración de Membrana."
+    },
+    {
+      "code": "API MPMS 10.9",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 10 – Agua y Sedimento. Sección 8 – Método Estándar para Agua en Petróleo Crudo por Titulación Coulométrica Karl Fisher."
+    },
+    {
+      "code": "API MPMS 11",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 11 – Datos de Propiedades Físicas."
+    },
+    {
+      "code": "API MPMS 11.1",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 11 – Datos de Propiedades Físicas. Sección 1 – Factores de Corrección por Volumen."
+    },
+    {
+      "code": "API MPMS 11.2.1",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 11 – Datos de Propiedades Físicas. Sección 2, Parte 1 – Factores de Compresibilidad para Hidrocarburos: Rango de Gravedad 0 – 90 API."
+    },
+    {
+      "code": "API MPMS 11.2.1M",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 11 – Datos de Propiedades Físicas. Sección 2, Parte 1M – Factores de Compresibilidad para Hidrocarburos: Rango de Densidad 638 – 1074 kilogramos por metro cúbico."
+    },
+    {
+      "code": "API MPMS 11.2.2",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 11 – Datos de Propiedades Físicas. Sección 2, Parte 2 – Factores de Compresibilidad para Hidrocarburos: Densidad Relativa 0,350 – 0,637 (60F/60F) y Temperatura de Medición -50F a 140F."
+    },
+    {
+      "code": "API MPMS 11.2.2M",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 11 – Datos de Propiedades Físicas. Sección 2, Parte 2M – Factores de Compresibilidad para Hidrocarburos: Densidad (15C) 350 – 637 kilogramos por metro cúbico y Temperatura de Medición -46c a 60C."
+    },
+    {
+      "code": "API MPMS 11.2.3",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 11 – Datos de Propiedades Físicas. Sección 2, Parte 3 – Calibración con Agua de Probadores Volumétricos."
+    },
+    {
+      "code": "API MPMS 11.2.3M",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 11 – Datos de Propiedades Físicas. Sección 2, Parte 3M – Calibración con Agua de Probadores Volumétricos."
+    },
+    {
+      "code": "API MPMS 11.3.2.1",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 11 – Datos de Propiedades Físicas. Sección 3, Parte 2, Suplemento 1 – Densidad del Etileno."
+    },
+    {
+      "code": "API MPMS 11.3.3.2",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 11 – Datos de Propiedades Físicas. Sección 3, Parte 3, Suplemento 2 – Densidad del Propileno."
+    },
+    {
+      "code": "API MPMS 12",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 12 – Calculo de Cantidades de Petróleo."
+    },
+    {
+      "code": "API MPMS 12.2",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 12 – Calculo de Cantidades de Petróleo. Sección 2. – Calculo de Cantidades de Petróleo Liquido Medidas por Medidores de Turbina o de Desplazamiento Positivo."
+    },
+    {
+      "code": "API MPMS 13",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 13 – Aspectos Estadísticos de Medición y Muestreo."
+    },
+    {
+      "code": "API MPMS 13.1",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 13 – Aspectos Estadísticos de Medición y Muestreo. Sección 1. – Conceptos Estadísticos y Procedimientos en Medición."
+    },
+    {
+      "code": "API MPMS 14",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 14 – Medición de Fluidos del Gas Natural."
+    },
+    {
+      "code": "API MPMS 14.1",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 14 – Medición de Fluidos del Gas Natural. Sección 1. – Recolección y Manejo de Muestras de Gas Natural para Transferencia de Custodia."
+    },
+    {
+      "code": "API MPMS 14.2",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 14 – Medición de Fluidos del Gas Natural. Sección 2. – Factores de Compresibilidad de Gas Natural y Otros Gases Hidrocarburos Relacionados."
+    },
+    {
+      "code": "API MPMS 14.3",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 14 – Medición de Fluidos del Gas Natural. Sección 3. – Medidores Concéntricos de Orificios con Borde Cuadrado."
+    },
+    {
+      "code": "API MPMS 14.3.1",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 14 – Medición de Fluidos del Gas Natural. Sección 3, – Medidores Concéntricos de Orificios con Borde Cuadrado. Parte 1.- Ecuaciones Generales y Guías de Incertidumbre."
+    },
+    {
+      "code": "API MPMS 14.3.2",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 14 – Medición de Fluidos del Gas Natural. Sección 3, – Medidores Concéntricos de Orificios con Borde Cuadrado. Parte 2.- Especificación y Requerimientos de Instalación."
+    },
+    {
+      "code": "API MPMS 14.3.3",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 14 – Medición de Fluidos del Gas Natural. Sección 3, – Medidores Concéntricos de Orificios con Borde Cuadrado. Parte 3.- Aplicaciones del Gas Natural."
+    },
+    {
+      "code": "API MPMS 14.3.4",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 14 – Medición de Fluidos del Gas Natural. Sección 3, – Medidores Concéntricos de Orificios con Borde Cuadrado. Parte 4.- Antecedentes, Desarrollo, Procedimientos de Implementación y Documentación de Subrutina."
+    },
+    {
+      "code": "API MPMS 14.4",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 14 – Medición de Fluidos del Gas Natural. Sección 4, – Convirtiendo Masa de Liquido y Vapores de Gas Natural a Volúmenes Equivalentes de Líquidos."
+    },
+    {
+      "code": "API MPMS 14.5",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 14 – Medición de Fluidos del Gas Natural. Sección 5. – Calculo de Poder Calorífico Bruto, Gravedad Especifica y Compresibilidad de Mezclas de Gas Natural a Partir de Análisis de Composición."
+    },
+    {
+      "code": "API MPMS 14.6",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 14 – Medición de Fluidos del Gas Natural. Sección 6. – Medición Continua de Densidad."
+    },
+    {
+      "code": "API MPMS 14.7",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 14 – Medición de Fluidos del Gas Natural. Sección 7. – Medición Másica de Líquidos del Gas Natural."
+    },
+    {
+      "code": "API MPMS 14.8",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 14 – Medición de Fluidos del Gas Natural. Sección 8. – Medición de Gas Licuado de Petróleo."
+    },
+    {
+      "code": "API MPMS 15",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 15 – Guías para la Utilización del Sistema Internacional de Unidades (si) en la Industria Petrolera y Afines."
+    },
+    {
+      "code": "API MPMS 16",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 16 – Medición de Fluidos de Hidrocarburos por Peso o Masa."
+    },
+    {
+      "code": "API MPMS 17",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 17 – Mediciones Marítimas."
+    },
+    {
+      "code": "API MPMS 17.1",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 17 – Mediciones Marítimas. Sección 1. – Guías para la Inspección de Cargamentos Marítimos."
+    },
+    {
+      "code": "API MPMS 17.2",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 17 – Mediciones Marítimas. Sección 2. – Medición de Cargamentos a Bordo de Buque - Tanques."
+    },
+    {
+      "code": "API MPMS 17.3",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 17 – Mediciones Marítimas. Sección 3. – Guías para la Identificación de la Fuente del Agua Libre Asociada con Movimientos Marítimos en Cargamentos de Petróleo."
+    },
+    {
+      "code": "API MPMS 18",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 18 – Transferencia de Custodia."
+    },
+    {
+      "code": "API MPMS 18.1",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 18 – Transferencia de Custodia. Sección 1. – Procedimientos de Medición para Petróleo Crudo Acopiado de Tanques Pequeños por Medio de Auto – Tanques."
+    },
+    {
+      "code": "API MPMS 19",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 19 – Medición de Perdidas por Evaporación."
+    },
+    {
+      "code": "API MPMS 19.1",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 19 – Medición de Perdidas por Evaporación. Sección 1. – Perdidas por Evaporación en Tanques de Techo Fijo."
+    },
+    {
+      "code": "API MPMS 20",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 20 – Medición de Cuotas de Producción de Aceite y Gas Natural."
+    },
+    {
+      "code": "API MPMS 20.1",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 20 – Medición de Cuotas de Producción de Aceite y Gas Natural. Sección 1. – Medición de Cuotas de Producción."
+    },
+    {
+      "code": "API MPMS 21",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 21 – Medición de Flujo Utilizando Sistemas de Medición Electrónica."
+    },
+    {
+      "code": "API MPMS 21.1",
+      "desc": "Manual de Estándares de Medición de Petróleo. Seccion 21 – Medición de Flujo Utilizando Sistemas de Medición Electrónica. Sección 1. – Medición Electrónica de Gas."
+    }
+  ]
+}

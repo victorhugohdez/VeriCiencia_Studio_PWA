@@ -1,0 +1,15 @@
+VERICIENCIA STUDIO - PAQUETE PWA (APLICACION WEB PROGRESIVA)
+=================================================================
+
+1. PUBLICAR EN GITHUB PAGES O GITCODE (GRATIS):
+   - Sube todos los archivos de esta carpeta a un repositorio publico.
+   - Ve a Configuracion (Settings) -> Pages -> selecciona la rama principal (main).
+   - Tu aplicacion quedara publicada en una direccion HTTPS segura.
+
+2. PUBLICAR EN NETLIFY DROP (EN 1 MINUTO):
+   - Entra a app.netlify.com/drop y arrastra esta carpeta completa.
+
+3. INSTALAR EN ANDROID O WINDOWS SIN TIENDA:
+   - Abre la URL en Chrome (Android) o Edge/Chrome (Windows).
+   - Pulsa "Instalar aplicacion" / "Agregar a pantalla de inicio".
+   - La app funcionara incluso sin datos moviles y se actualizara al reconectar.
